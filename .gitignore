@@ -1,0 +1,16 @@
+# Dependências e build do validador (regenerados por npm install / npm run build)
+node_modules/
+dist/
+
+# Segredos: só por referência, nunca no repositório
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sistema e editores
+.DS_Store
+.idea/
+.vscode/
+*.log

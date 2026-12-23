@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:design-rule@0.1.0",
+  "type": "object",
+  "required": ["id", "title", "kind", "statement", "severity", "version", "status", "applies_to", "examples", "provenance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:design-rule:[a-z0-9._/-]+$" },
+    "title": { "type": "string", "minLength": 1 },
+    "kind": { "enum": ["composition", "pattern", "accessibility", "content", "motion", "internationalization", "theme", "process"] },
+    "statement": { "type": "string", "minLength": 1 },
+    "severity": { "enum": ["blocking", "major", "minor"] },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "status": { "enum": ["proposed", "approved", "published", "deprecated", "retired"] },
+    "applies_to": {
+      "type": "object",
+      "properties": {
+        "platforms": { "type": "array", "items": { "type": "string" } },
+        "contexts": { "type": "array", "items": { "type": "string" } },
+        "themes": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "automatically_checkable": { "type": "boolean" },
+    "examples": {
+      "type": "object",
+      "required": ["valid", "invalid"],
+      "properties": { "valid": { "type": "string" }, "invalid": { "type": "string" } },
+      "additionalProperties": false
+    },
+    "provenance": { "type": "object", "required": ["approved_by", "approved_at", "rationale"] }
+  },
+  "additionalProperties": false
+}

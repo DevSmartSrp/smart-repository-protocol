@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:source-requirements@0.1.0",
+  "title": "Source Requirements — os requisitos de cada serviço anterior (seção 3.4)",
+  "type": "object",
+  "required": [
+    "id",
+    "parameters_ref",
+    "services"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:source-requirements:[a-z0-9._/-]+$"
+    },
+    "parameters_ref": {
+      "type": "string"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "extract",
+          "access_method",
+          "permission",
+          "fallback",
+          "status"
+        ],
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "editor-agent",
+              "code-hosting",
+              "ci-cd",
+              "cloud-infra",
+              "design-prototype",
+              "tasks-documents",
+              "communication",
+              "identity-sso",
+              "secrets",
+              "observability",
+              "other"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "extract": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "access_method": {
+            "type": "string",
+            "enum": [
+              "api-read",
+              "export",
+              "repository-read",
+              "manual-assisted",
+              "none"
+            ]
+          },
+          "permission": {
+            "type": "string",
+            "description": "permissão mínima, somente leitura"
+          },
+          "fallback": {
+            "type": "string",
+            "description": "alternativa quando a origem não oferece exportação"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "extracted",
+              "unknown-explicit",
+              "not-present"
+            ]
+          },
+          "evidence_ref": {
+            "type": "string"
+          },
+          "digest": {
+            "type": "string"
+          },
+          "secret_value": {
+            "type": "null",
+            "description": "MUST ser null/ausente: segredo só por referência, nunca o valor"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

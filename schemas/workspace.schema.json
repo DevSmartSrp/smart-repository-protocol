@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:workspace@0.1.0",
+  "type": "object",
+  "required": ["id", "tenant", "agents", "data_residency", "retention", "kill_switch"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:workspace:[a-z0-9._/-]+$" },
+    "tenant": { "type": "string", "minLength": 1 },
+    "agents": { "type": "array", "items": { "type": "string" } },
+    "units": { "type": "array", "items": { "type": "string" } },
+    "data_residency": { "type": "string", "minLength": 1 },
+    "retention": { "type": "object" },
+    "quotas": { "type": "object" },
+    "kill_switch": { "enum": ["armed", "engaged"] },
+    "status": { "enum": ["active", "suspended", "closed"] }
+  },
+  "additionalProperties": false
+}

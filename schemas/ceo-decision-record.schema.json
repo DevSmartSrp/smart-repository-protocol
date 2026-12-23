@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:ceo-decision-record@0.1.0",
+  "title": "CEO Decision Record — decisão do orquestrador mãe, registrada e auditável",
+  "type": "object",
+  "required": [
+    "id",
+    "decision",
+    "rule_ref",
+    "evidence",
+    "decided_at",
+    "effect"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:ceo-decision-record:[a-z0-9._/-]+$"
+    },
+    "decision": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "entry",
+        "exit",
+        "deploy-rule",
+        "validation-rule",
+        "organization",
+        "priority",
+        "exception",
+        "escalation",
+        "block"
+      ]
+    },
+    "rule_ref": {
+      "type": "string",
+      "description": "padrão/política do SRP aplicado"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "approval": {
+      "type": "object",
+      "properties": {
+        "approver": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "effect": {
+      "type": "string"
+    },
+    "exception": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

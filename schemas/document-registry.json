@@ -1,0 +1,654 @@
+{
+  "source": "srp-smart-repository-protocol",
+  "capturedAt": "2026-12-14",
+  "note": "lista do documento conferida item a item; corpos B01-CORPO extraídos dos blocos embutidos, hash do bloco por schema; autoridade de exemplo unificada para srp.example.org no pacote público de 2026-12-23, hashes regenerados",
+  "schemas": [
+    {
+      "name": "manifest",
+      "group": "core-0.7",
+      "id": "urn:srp:srp.example.org:schema:manifest@0.1.0",
+      "bodySha256": "2838a5548c47d785a361b68fc3b41b41dbaf413b5537ea444b9b6bdcf12fd75e",
+      "presentations": 1,
+      "sourceSection": "0.7 Diretório .srp/ e manifesto — manifest.yaml ou manifest.json"
+    },
+    {
+      "name": "knowledge-object",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:knowledge-object@0.1.0",
+      "bodySha256": "e48ace5b170e9107ee90a139acc0681ae957a97345c15b36645cd246316831f5",
+      "presentations": 1,
+      "sourceSection": "02.1 Knowledge Object Schema"
+    },
+    {
+      "name": "version",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:version@0.1.0",
+      "bodySha256": "ff3804ea4bede16a2d18ff3ef934ef132b09c1d59994ca1d1c711c681a11aeac",
+      "presentations": 1,
+      "sourceSection": "02.2 Version Schema"
+    },
+    {
+      "name": "entity",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:entity@0.1.0",
+      "bodySha256": "92cbaf374c17c6a08f9a24a5210ef85ea39f5b04159081fbc00af72e95249bf3",
+      "presentations": 1,
+      "sourceSection": "02.3 Entity Schema"
+    },
+    {
+      "name": "concept",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:concept@0.1.0",
+      "bodySha256": "0e8164e8e0f1a04ebe873e549ca94e3885cb4baadcdbb22945d76bba11a9722b",
+      "presentations": 1,
+      "sourceSection": "02.4 Concept Schema"
+    },
+    {
+      "name": "assertion",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:assertion@0.1.0",
+      "bodySha256": "5fd323992dc4b0afca73ed4792eb62463f726cc624049efd7fbcba628c9b244b",
+      "presentations": 1,
+      "sourceSection": "02.5 Assertion Schema"
+    },
+    {
+      "name": "relationship",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:relationship@0.1.0",
+      "bodySha256": "4c1ad56aed024c4e9d1a720dd941e639126dcd1a4c59b1746352d8e10fb776e3",
+      "presentations": 1,
+      "sourceSection": "02.6 Relationship Schema"
+    },
+    {
+      "name": "provenance",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:provenance@0.1.0",
+      "bodySha256": "4ef53e2073e6497a97e8bdb389f06a64de5fed5c5bbd1bdf4465851c139ba1c8",
+      "presentations": 1,
+      "sourceSection": "02.7 Provenance Schema"
+    },
+    {
+      "name": "context",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:context@0.1.0",
+      "bodySha256": "ff82fe3b3df8ec24e536eaf776f3e8e2de366efd1a2bb753729f0e3c7b0f2142",
+      "presentations": 1,
+      "sourceSection": "02.8 Context Schema"
+    },
+    {
+      "name": "property",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:property@0.1.0",
+      "bodySha256": "9d065834030f28304178ef9090dc17fe618e9778b2f54600b6603b15bcbaf1d2",
+      "presentations": 1,
+      "sourceSection": "02.9 Property Schema"
+    },
+    {
+      "name": "authorization-grant",
+      "group": "security-XVII",
+      "id": "urn:srp:srp.example.org:schema:authorization-grant@0.1.0",
+      "bodySha256": "f367c547400f3b9449a9acd0a66f17473f4eade17ca04e4482451ae16b8ca10c",
+      "presentations": 1,
+      "sourceSection": "Sec · Schema Authorization Grant Schema"
+    },
+    {
+      "name": "security-event",
+      "group": "security-XVII",
+      "id": "urn:srp:srp.example.org:schema:security-event@0.1.0",
+      "bodySha256": "bab4bdf9024e12796934876f3a469af7b8ccafd6c6e5c5dd2782d4dd608d31a4",
+      "presentations": 1,
+      "sourceSection": "Sec · Schema Security Event Schema"
+    },
+    {
+      "name": "agent",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:agent@0.1.0",
+      "bodySha256": "34e78c9fd976957a065899276555d0ff44045868b42ff1da9472882f67dfd4f2",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "capability",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:capability@0.1.0",
+      "bodySha256": "fa60fa907ad334c262c63bb910acecd69dc8e5ecff29b7de63432759100a7b07",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "execution",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:execution@0.1.0",
+      "bodySha256": "0f957ac986bc17d42a490960caf63bfa7ec9e595271f5103f5e49d615662e48e",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "workflow",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:workflow@0.1.0",
+      "bodySha256": "ec3540b5e196a9e5a0f589515d12ed4a8328f5836fe36565f03c9f25b69a131e",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "event",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:event@0.1.0",
+      "bodySha256": "3a2d307c3928774b17b287169d860e6b9a28b6fe66146626923720aef69ee1f6",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "resource",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:resource@0.1.0",
+      "bodySha256": "ea38829eb1c4e3d942c02706d7ca7e2310568b1b09b0133010f164471454bae5",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "policy",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:policy@0.1.0",
+      "bodySha256": "7e19364898986fa4a82003a13425b585c22900fbc5d4d096253a270236649853",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "message",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:message@0.1.0",
+      "bodySha256": "909c6f131a7eaabd898d79a6cdc714b21a0e9bc9ea5b08c74eb5bfa1cc01d121",
+      "presentations": 2,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "discovery-descriptor",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:discovery-descriptor@0.1.0",
+      "bodySha256": "723a19da173ab35d83e953e9ddc98262f61238df746a7176b9fae7710d474eaf",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "error",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:error@0.1.0",
+      "bodySha256": "060991dc47267968618a4cc6d2d1c6be466a7bdaed04e8795bfad85266358685",
+      "presentations": 1,
+      "sourceSection": "0.11 Schemas Complementares e de Consolidação — SRP v0.1.0"
+    },
+    {
+      "name": "agent-conversation",
+      "group": "conversation-0.18",
+      "id": "urn:srp:srp.example.org:schema:agent-conversation@0.1.0",
+      "bodySha256": "881a9a217f93a692060a86ea736c4ad7658573691e9eb6dda10da11cc7fbc286",
+      "presentations": 1,
+      "sourceSection": "0.18 Perfil de Conversa entre Agentes — Agent Conversation Profile"
+    },
+    {
+      "name": "agent-descriptor",
+      "group": "agent-product-0.20",
+      "id": "urn:srp:srp.example.org:schema:agent-descriptor@0.1.0",
+      "bodySha256": "c2b0bc4828fa9bfd4bd175fe57d1d11f23898f4adc509d786fa76c32ca6e8725",
+      "presentations": 1,
+      "sourceSection": "0.20 Perfil de Produto de Agentes — Agent Product Profile"
+    },
+    {
+      "name": "workspace",
+      "group": "agent-product-0.20",
+      "id": "urn:srp:srp.example.org:schema:workspace@0.1.0",
+      "bodySha256": "2be297f31d51d55906a865d312bb325d846c08450417d43b550ff8a6fd916f1f",
+      "presentations": 1,
+      "sourceSection": "0.20 Perfil de Produto de Agentes — Agent Product Profile"
+    },
+    {
+      "name": "channel-binding",
+      "group": "agent-product-0.20",
+      "id": "urn:srp:srp.example.org:schema:channel-binding@0.1.0",
+      "bodySha256": "c4d83896b1ea5593d51351835aad94ab908a15096a3dd09cef68a318f2e6bb9e",
+      "presentations": 1,
+      "sourceSection": "0.20 Perfil de Produto de Agentes — Agent Product Profile"
+    },
+    {
+      "name": "deployment",
+      "group": "deploy-0.21",
+      "id": "urn:srp:srp.example.org:schema:deployment@0.1.0",
+      "bodySha256": "dca2f454e59cf2b62e62bb1b69ec04e4468703f1e7cccfc71857b7c52eaab3d6",
+      "presentations": 1,
+      "sourceSection": "0.21 Perfil de Deploy — Deployment Profile"
+    },
+    {
+      "name": "decision-record",
+      "group": "company-0.22",
+      "id": "urn:srp:srp.example.org:schema:decision-record@0.1.0",
+      "bodySha256": "1bf6d163fdf320e3235f4901f82c03f979c9c6fc8d65342025a7137aa2617e90",
+      "presentations": 1,
+      "sourceSection": "0.22 Perfil de Empresa — Enterprise Profile (ponta a ponta)"
+    },
+    {
+      "name": "incident-record",
+      "group": "company-0.22",
+      "id": "urn:srp:srp.example.org:schema:incident-record@0.1.0",
+      "bodySha256": "6abcbfc70ffbc1373fc1ec326e46fe645b3c7da1a818a1b0c34a46d0501336aa",
+      "presentations": 1,
+      "sourceSection": "0.22 Perfil de Empresa — Enterprise Profile (ponta a ponta)"
+    },
+    {
+      "name": "design-token",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-token@0.1.0",
+      "bodySha256": "d711f974a4178e6056c92213146a883f4df28b51b4abc5bd5ad14b0aa1481669",
+      "presentations": 1,
+      "sourceSection": "0.24 Perfil de Design System — Design System Profile"
+    },
+    {
+      "name": "design-component",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-component@0.1.0",
+      "bodySha256": "62c14159ec6e0a77ae15e7ec55b72cf2168d3a218372333193c661c7c120edaa",
+      "presentations": 1,
+      "sourceSection": "0.24 Perfil de Design System — Design System Profile"
+    },
+    {
+      "name": "design-rule",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-rule@0.1.0",
+      "bodySha256": "951486d9106179118c11cd4e76bf26481e0eb9de06cac4d89ae3e26567285e51",
+      "presentations": 1,
+      "sourceSection": "0.24 Perfil de Design System — Design System Profile"
+    },
+    {
+      "name": "design-exception",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-exception@0.1.0",
+      "bodySha256": "3a7a253db3eef32c809615606da3a50e7e6b15af521d3d5683bcd485ed3596c8",
+      "presentations": 1,
+      "sourceSection": "0.24 Perfil de Design System — Design System Profile"
+    },
+    {
+      "name": "design-conformance-report",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-conformance-report@0.1.0",
+      "bodySha256": "dcc658e7993c2a5c85c6f0e059ebde1d86769d036644becd1fc759876729a18a",
+      "presentations": 1,
+      "sourceSection": "0.24 Perfil de Design System — Design System Profile"
+    },
+    {
+      "name": "repository-environment",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:repository-environment@0.1.0",
+      "bodySha256": "48cbe10c2e11240a20c2cef51c15ddd94fec8a62bd8d67a8ce00614a56c17123",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "demand-plan",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:demand-plan@0.1.0",
+      "bodySha256": "5595beb204dc7425bc729b424053e2f7ff85a2968aef3ecadb7690ebc0f7eb07",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "partition-lock",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:partition-lock@0.1.0",
+      "bodySha256": "2d193ca17c57a866e33e912b96758e45f7fea8bd052f460dcf3ed1db43d6669d",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "routine-schedule",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:routine-schedule@0.1.0",
+      "bodySha256": "6bafd437ccfc6e3f8b25f8affadd4744fb13e30630a2edccffab715b0285f4ea",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "operational-standard",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:operational-standard@0.1.0",
+      "bodySha256": "32df4dca9fb8b06c94f6037dcb768745404d3ee112fd15f699423add0cfbfeaf",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "ceo-decision-record",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:ceo-decision-record@0.1.0",
+      "bodySha256": "f1a9ee85e2e14e3ab2298641fe48b0c11c8ceb6835305f24244f81eb4e950950",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "deploy-impact-report",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:deploy-impact-report@0.1.0",
+      "bodySha256": "3ded17897520add63c28499d214006544ddf931562b8a31aac6eb3b339eb0255",
+      "presentations": 1,
+      "sourceSection": "0.25 Orquestrador Central — Ferramenta Mãe e Gestor Geral"
+    },
+    {
+      "name": "role-contract",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:role-contract@0.1.0",
+      "bodySha256": "c967d038045967e2e229e9490ec15a43ce9b19062a02c30e7194da60a1c40667",
+      "presentations": 1,
+      "sourceSection": "0.26 Papéis Universais — Orquestrador-Cérebro e Executor"
+    },
+    {
+      "name": "management-plan",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:management-plan@0.1.0",
+      "bodySha256": "bace940bf52ff5e47cb13b04f8edd25e6d158e458c1d30c588755bce83231a9c",
+      "presentations": 1,
+      "sourceSection": "0.26 Papéis Universais — Orquestrador-Cérebro e Executor"
+    },
+    {
+      "name": "environment-state",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:environment-state@0.1.0",
+      "bodySha256": "dc746f12ae36fe12081cb5784fc276c56a4da3d60d21a3b128c90d0c451d5492",
+      "presentations": 1,
+      "sourceSection": "0.26 Papéis Universais — Orquestrador-Cérebro e Executor"
+    },
+    {
+      "name": "monitored-deployment",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:monitored-deployment@0.1.0",
+      "bodySha256": "df367cb125bdeeb9e82d41b1e821f0e12cb1606cb56303a47e07680c2d70ba02",
+      "presentations": 1,
+      "sourceSection": "0.26 Papéis Universais — Orquestrador-Cérebro e Executor"
+    },
+    {
+      "name": "repository-conformance-report",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:repository-conformance-report@0.1.0",
+      "bodySha256": "e1a55135ead61430d8ae8a44b544c6cb3b417a9ca6d4e3e057525a47a01101b1",
+      "presentations": 1,
+      "sourceSection": "0.26 Papéis Universais — Orquestrador-Cérebro e Executor"
+    },
+    {
+      "name": "source-inventory",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:source-inventory@0.1.0",
+      "bodySha256": "07d1cd2b4fcc23adee7dbd43abbd003d9e130830f3a7729159b9a6477a7ecc1a",
+      "presentations": 1,
+      "sourceSection": "0.27 Migração de Entrada — Aceitar o que Vem"
+    },
+    {
+      "name": "migration-plan",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:migration-plan@0.1.0",
+      "bodySha256": "98392857d4f4d3039b513230254626ce150256043008fa9b317687c98566d2e8",
+      "presentations": 1,
+      "sourceSection": "0.27 Migração de Entrada — Aceitar o que Vem"
+    },
+    {
+      "name": "cutover-record",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:cutover-record@0.1.0",
+      "bodySha256": "46dffdd542899ceff9afe7e9fd998b267f5838c7440b1dd033c9a584faaa3fdd",
+      "presentations": 1,
+      "sourceSection": "0.27 Migração de Entrada — Aceitar o que Vem"
+    },
+    {
+      "name": "migration-parameters",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:migration-parameters@0.1.0",
+      "bodySha256": "46697503b045897d6fe62431e3b985e65bea6dba18e04ceed1b1f31d6e3c9fb5",
+      "presentations": 1,
+      "sourceSection": "0.27 Migração de Entrada — Aceitar o que Vem"
+    },
+    {
+      "name": "source-requirements",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:source-requirements@0.1.0",
+      "bodySha256": "4243fb42d36a1b70055c26584c9809027603ff9d73cc4fbc6ac20f4bbcce0f1b",
+      "presentations": 1,
+      "sourceSection": "0.27 Migração de Entrada — Aceitar o que Vem"
+    },
+    {
+      "name": "execution-topology",
+      "group": "nuvem-0.28",
+      "id": "urn:srp:srp.example.org:schema:execution-topology@0.1.0",
+      "bodySha256": "e5a779fa69bf5a41850980b4b403e63ab1f10579a169f699d14d6b5a2877cdb9",
+      "presentations": 1,
+      "sourceSection": "0.28 Arquitetura de Execução na Nuvem — contêineres, camada de IA inalterada"
+    },
+    {
+      "name": "orchestrator-service",
+      "group": "nuvem-0.28",
+      "id": "urn:srp:srp.example.org:schema:orchestrator-service@0.1.0",
+      "bodySha256": "c265788cd07de2d8cd381173d580bca09b6de18b7543cc28a03d4bb65cf3bbe1",
+      "presentations": 1,
+      "sourceSection": "0.28 Arquitetura de Execução na Nuvem — contêineres, camada de IA inalterada"
+    },
+    {
+      "name": "executor-task",
+      "group": "nuvem-0.28",
+      "id": "urn:srp:srp.example.org:schema:executor-task@0.1.0",
+      "bodySha256": "4068907c31963abaced39cc53aa8b449331e273887d0e12c7189e404662ff4ce",
+      "presentations": 1,
+      "sourceSection": "0.28 Arquitetura de Execução na Nuvem — contêineres, camada de IA inalterada"
+    },
+    {
+      "name": "access-scope",
+      "group": "access-0.29",
+      "id": "urn:srp:srp.example.org:schema:access-scope@0.1.0",
+      "bodySha256": "b854c9b63b70410204aca156ff5e81e9e02e467bc3dcb74ee1b041b0c8b82437",
+      "presentations": 1,
+      "sourceSection": "0.29 Tipos de Acesso e Mecanismo de Entrada — Cliente, Unidade, Admin e Desenvolvedor"
+    },
+    {
+      "name": "permission-matrix",
+      "group": "access-0.29",
+      "id": "urn:srp:srp.example.org:schema:permission-matrix@0.1.0",
+      "bodySha256": "523b070bb9cc9de024f06921bd8138c236a3e16f3712302b69a007c2aacd7000",
+      "presentations": 1,
+      "sourceSection": "0.29 Tipos de Acesso e Mecanismo de Entrada — Cliente, Unidade, Admin e Desenvolvedor"
+    },
+    {
+      "name": "entry-service-binding",
+      "group": "access-0.29",
+      "id": "urn:srp:srp.example.org:schema:entry-service-binding@0.1.0",
+      "bodySha256": "0d7ab99aa5a4e7284b8f6b66d2782bc5a9a3417a92710db048955e8e4ebe3a6a",
+      "presentations": 1,
+      "sourceSection": "0.29 Tipos de Acesso e Mecanismo de Entrada — Cliente, Unidade, Admin e Desenvolvedor"
+    },
+    {
+      "name": "edge-signal",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:edge-signal@0.1.0",
+      "bodySha256": "3ea76f4577f7603a4c6ffcd8fa51396af336ce8847ce9c97cb4a892627d36ead",
+      "presentations": 1,
+      "sourceSection": "0.30 Gerenciamento Principal Unificado — Consciência de Borda e Dor do Cliente"
+    },
+    {
+      "name": "area-state",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:area-state@0.1.0",
+      "bodySha256": "fb8b1d7e3186851ab88b6224f4f6313d77910598ee3c765d8110c879bf084237",
+      "presentations": 1,
+      "sourceSection": "0.30 Gerenciamento Principal Unificado — Consciência de Borda e Dor do Cliente"
+    },
+    {
+      "name": "customer-pain",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:customer-pain@0.1.0",
+      "bodySha256": "3bc2f9a3707a24acf519bb37e3270bba449e60d6f30d0dc83dbc7dd7652e7701",
+      "presentations": 1,
+      "sourceSection": "0.30 Gerenciamento Principal Unificado — Consciência de Borda e Dor do Cliente"
+    },
+    {
+      "name": "mcp-service-governance",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:mcp-service-governance@0.1.0",
+      "bodySha256": "4a5191e5ea8723578ebcdfd101fa0b0fac0e2520ba7bf13bfdff72f0e4dbbed5",
+      "presentations": 1,
+      "sourceSection": "0.30 Gerenciamento Principal Unificado — Consciência de Borda e Dor do Cliente"
+    },
+    {
+      "name": "orchestrator-ledger-entry",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:orchestrator-ledger-entry@0.1.0",
+      "bodySha256": "871de20b1f2e87f0d53027a07c4689a0ad4c25723c90a5457c392b36bfc86e6e",
+      "presentations": 1,
+      "sourceSection": "0.30 Gerenciamento Principal Unificado — Consciência de Borda e Dor do Cliente"
+    },
+    {
+      "name": "mcp-tool-exposure",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-tool-exposure@0.1.0",
+      "bodySha256": "2cf6654f89e8528f9ccab5f0a8a228d245795640689f564b2aa9a88a5c73d0f3",
+      "presentations": 1,
+      "sourceSection": "0.31 MCP em Dupla Direção — Servidor e Cliente no Motor"
+    },
+    {
+      "name": "mcp-consumer-grant",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-consumer-grant@0.1.0",
+      "bodySha256": "3aca48810204f4db6152d7b0bb29a116477d68563df7f892b776cc37fb44a0f3",
+      "presentations": 1,
+      "sourceSection": "0.31 MCP em Dupla Direção — Servidor e Cliente no Motor"
+    },
+    {
+      "name": "mcp-verification-target",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-verification-target@0.1.0",
+      "bodySha256": "d092b781051f92f814c638a7c5f8996476567c4f4ac465969a22a38f26450a4f",
+      "presentations": 1,
+      "sourceSection": "0.31 MCP em Dupla Direção — Servidor e Cliente no Motor"
+    },
+    {
+      "name": "mcp-verification-run",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-verification-run@0.1.0",
+      "bodySha256": "a559120ef216283de6554a7f85ab3d9cf64db9e57b4ecb4997c83159ed47b79e",
+      "presentations": 1,
+      "sourceSection": "0.31 MCP em Dupla Direção — Servidor e Cliente no Motor"
+    },
+    {
+      "name": "mcp-verification-finding",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-verification-finding@0.1.0",
+      "bodySha256": "8c79e8b97d025d319e2d2effbfa25851e8e23aa38aa2e3dde50583838f457377",
+      "presentations": 1,
+      "sourceSection": "0.31 MCP em Dupla Direção — Servidor e Cliente no Motor"
+    },
+    {
+      "name": "video-service-binding",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:video-service-binding@0.1.0",
+      "bodySha256": "e9ca8808b8fc47c79768f3f017bffa7193172ab56c168b59e6b455dbc70dcd69",
+      "presentations": 1,
+      "sourceSection": "0.32 Gerador de Vídeos com IA — Serviço Exposto do Motor e Consciência de Repercussão"
+    },
+    {
+      "name": "content-data-source",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:content-data-source@0.1.0",
+      "bodySha256": "8cb4bf42115e7e153317e7292467d70208d85f53e4bbef9eb753ed5dc5a54856",
+      "presentations": 1,
+      "sourceSection": "0.32 Gerador de Vídeos com IA — Serviço Exposto do Motor e Consciência de Repercussão"
+    },
+    {
+      "name": "video-production",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:video-production@0.1.0",
+      "bodySha256": "0fcf1943b3073bca4e3cf96fc2c74a16d92fa1769cf8dcf2ca088e8704dd25dc",
+      "presentations": 1,
+      "sourceSection": "0.32 Gerador de Vídeos com IA — Serviço Exposto do Motor e Consciência de Repercussão"
+    },
+    {
+      "name": "publication-record",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:publication-record@0.1.0",
+      "bodySha256": "dc876d3b31b691e7244747ed50c04faec7b74343c6fe1edee5c964ee7f2b5e3d",
+      "presentations": 1,
+      "sourceSection": "0.32 Gerador de Vídeos com IA — Serviço Exposto do Motor e Consciência de Repercussão"
+    },
+    {
+      "name": "repercussion-report",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:repercussion-report@0.1.0",
+      "bodySha256": "a13864c3293a30aaa611d2f38a295d261fb86a15eb40154b283bf5509dd93a49",
+      "presentations": 1,
+      "sourceSection": "0.32 Gerador de Vídeos com IA — Serviço Exposto do Motor e Consciência de Repercussão"
+    },
+    {
+      "name": "provider-key-registration",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:provider-key-registration@0.1.0",
+      "bodySha256": "ffa19c7cf634e27d99f3f0107ad66e797281092049a509d7babb5490c9a8322d",
+      "presentations": 1,
+      "sourceSection": "0.34 Roteamento de Modelos e Chaves — Qual IA Usar por Problema"
+    },
+    {
+      "name": "model-catalog-entry",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-catalog-entry@0.1.0",
+      "bodySha256": "e901ea100d6ff7f12e44629feb7d058f7a1606713eef494b8c7ee86848437d4b",
+      "presentations": 1,
+      "sourceSection": "0.34 Roteamento de Modelos e Chaves — Qual IA Usar por Problema"
+    },
+    {
+      "name": "model-routing-decision",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-routing-decision@0.1.0",
+      "bodySha256": "d95325d4aeb5d5a65b6fa910d02268202e8760a6b3fe567992aafe0ef280cbf9",
+      "presentations": 1,
+      "sourceSection": "0.34 Roteamento de Modelos e Chaves — Qual IA Usar por Problema"
+    },
+    {
+      "name": "model-usage-cost-record",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-usage-cost-record@0.1.0",
+      "bodySha256": "64b416ef759ba2b941c57c46e2e8c5f4b8a87a0d8079050627e0d565e7352665",
+      "presentations": 1,
+      "sourceSection": "0.34 Roteamento de Modelos e Chaves — Qual IA Usar por Problema"
+    },
+    {
+      "name": "model-benchmark-result",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-benchmark-result@0.1.0",
+      "bodySha256": "8364381fe421d391454832d749a4c4b73da4946b24f1ff899a56d6981acb7139",
+      "presentations": 1,
+      "sourceSection": "0.34 Roteamento de Modelos e Chaves — Qual IA Usar por Problema"
+    },
+    {
+      "name": "model-outcome-learning-record",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-outcome-learning-record@0.1.0",
+      "bodySha256": "542ce4924857f33a027d35150e53972659ac6cf2ada140ba76d51daa99b241e4",
+      "presentations": 1,
+      "sourceSection": "0.34 Roteamento de Modelos e Chaves — Qual IA Usar por Problema"
+    }
+  ],
+  "errors": [
+    "SRP-VAL-001",
+    "SRP-ID-001",
+    "SRP-ID-002",
+    "SRP-AUTH-001",
+    "SRP-AUTH-002",
+    "SRP-AUTH-003",
+    "SRP-VER-001",
+    "SRP-EXE-001",
+    "SRP-EXE-002",
+    "SRP-FED-001",
+    "SRP-SEC-001",
+    "SRP-RATE-001",
+    "SRP-VAL-002",
+    "SRP-VAL-003",
+    "SRP-VER-002",
+    "SRP-VER-003",
+    "SRP-VER-004",
+    "SRP-FED-002",
+    "SRP-FED-003",
+    "SRP-EXE-003",
+    "SRP-EXE-004"
+  ]
+}

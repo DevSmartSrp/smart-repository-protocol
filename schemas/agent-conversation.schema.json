@@ -1,0 +1,313 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:agent-conversation@0.1.0",
+  "title": "SRP Agent Conversation Act",
+  "type": "object",
+  "required": ["profile", "act"],
+  "properties": {
+    "act": {
+      "anyOf": [
+        {
+          "enum": [
+            "ask",
+            "clarify",
+            "answer",
+            "assert",
+            "delegate",
+            "accept",
+            "reject",
+            "defer",
+            "progress",
+            "propose",
+            "challenge",
+            "escalate",
+            "approve",
+            "deny",
+            "cancel",
+            "close",
+            "error"
+          ]
+        },
+        {"type": "string", "pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*(\\.[a-z0-9]+(-[a-z0-9]+)*)+$"}
+      ]
+    },
+    "assertions": {"type": "array", "items": {"$ref": "#/$defs/assertion"}},
+    "capability_ref": {"$ref": "#/$defs/identity"},
+    "constraints": {"$ref": "#/$defs/constraints"},
+    "context_refs": {"type": "array", "items": {"$ref": "#/$defs/context_ref"}},
+    "conversation": {"$ref": "#/$defs/conversation"},
+    "data_classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+    "decision": {"$ref": "#/$defs/decision"},
+    "delegation": {"$ref": "#/$defs/delegation"},
+    "error": {"$ref": "urn:srp:srp.example.org:schema:error@0.1.0"},
+    "expected_output": {"$ref": "#/$defs/expected_output"},
+    "extensions": {"type": "object", "propertyNames": {"pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*$"}},
+    "human_rendering": {"$ref": "#/$defs/human_rendering"},
+    "idempotency_key": {"type": "string", "minLength": 1, "maxLength": 256},
+    "inputs": {"type": "array", "items": {"$ref": "#/$defs/input"}},
+    "outcome": {"$ref": "#/$defs/outcome"},
+    "profile": {"const": "urn:srp:srp.example.org:profile:agent-conversation@0.1.0"},
+    "progress": {"$ref": "#/$defs/progress"},
+    "proposal": {"$ref": "#/$defs/proposal"},
+    "question": {"type": "string", "minLength": 1},
+    "rationale": {"type": "string", "minLength": 1},
+    "retry_after": {"type": "string", "format": "date-time"},
+    "sender_sequence": {"type": "integer", "minimum": 1},
+    "subject_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "minItems": 1, "uniqueItems": true},
+    "target_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "minItems": 1, "uniqueItems": true},
+    "unknowns": {"type": "array", "items": {"$ref": "#/$defs/unknown"}}
+  },
+  "allOf": [
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "ask"}}},
+      "then": {"required": ["conversation", "capability_ref", "subject_refs", "question", "constraints", "expected_output"]}
+    },
+    {"if": {"required": ["act"], "properties": {"act": {"const": "clarify"}}}, "then": {"required": ["question", "unknowns"]}},
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "answer"}}},
+      "then": {
+        "required": ["subject_refs"],
+        "anyOf": [
+          {"required": ["assertions"], "properties": {"assertions": {"minItems": 1}}},
+          {"required": ["unknowns"], "properties": {"unknowns": {"minItems": 1}}}
+        ]
+      }
+    },
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "assert"}}},
+      "then": {"required": ["assertions"], "properties": {"assertions": {"minItems": 1}}}
+    },
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "delegate"}}},
+      "then": {
+        "required": ["conversation", "capability_ref", "subject_refs", "constraints", "expected_output", "delegation", "idempotency_key"]
+      }
+    },
+    {
+      "if": {"required": ["act"], "properties": {"act": {"enum": ["reject", "defer", "escalate", "cancel"]}}},
+      "then": {"anyOf": [{"required": ["rationale"]}, {"required": ["error"]}]}
+    },
+    {"if": {"required": ["act"], "properties": {"act": {"const": "defer"}}}, "then": {"required": ["retry_after"]}},
+    {"if": {"required": ["act"], "properties": {"act": {"const": "progress"}}}, "then": {"required": ["progress"]}},
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "propose"}}},
+      "then": {"required": ["proposal", "subject_refs", "idempotency_key"]}
+    },
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "challenge"}}},
+      "then": {
+        "required": ["target_refs", "rationale"],
+        "anyOf": [
+          {"required": ["question"]},
+          {"required": ["assertions"], "properties": {"assertions": {"minItems": 1}}},
+          {"required": ["unknowns"], "properties": {"unknowns": {"minItems": 1}}}
+        ]
+      }
+    },
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "approve"}}},
+      "then": {
+        "required": ["decision"],
+        "properties": {"decision": {"required": ["outcome"], "properties": {"outcome": {"const": "approved"}}}}
+      }
+    },
+    {
+      "if": {"required": ["act"], "properties": {"act": {"const": "deny"}}},
+      "then": {"required": ["decision"], "properties": {"decision": {"required": ["outcome"], "properties": {"outcome": {"const": "denied"}}}}}
+    },
+    {"if": {"required": ["act"], "properties": {"act": {"const": "cancel"}}}, "then": {"required": ["target_refs"]}},
+    {"if": {"required": ["act"], "properties": {"act": {"const": "close"}}}, "then": {"required": ["outcome"]}},
+    {"if": {"required": ["act"], "properties": {"act": {"const": "error"}}}, "then": {"required": ["error"]}}
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "assertion": {
+      "type": "object",
+      "required": ["id", "kind", "subject_ref", "statement", "provenance_refs", "confidence"],
+      "properties": {
+        "confidence": {"$ref": "#/$defs/confidence"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "uniqueItems": true},
+        "id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["observed", "derived", "hypothesis", "recommendation"]},
+        "provenance_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "minItems": 1, "uniqueItems": true},
+        "scope_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "uniqueItems": true},
+        "statement": {"type": "string", "minLength": 1},
+        "subject_ref": {"$ref": "#/$defs/versioned_ref"},
+        "valid_at": {"type": "string", "format": "date-time"},
+        "valid_until": {"type": "string", "format": "date-time"}
+      },
+      "allOf": [
+        {
+          "if": {"required": ["kind"], "properties": {"kind": {"enum": ["observed", "derived"]}}},
+          "then": {"required": ["evidence_refs"], "properties": {"evidence_refs": {"minItems": 1}}}
+        }
+      ],
+      "additionalProperties": false
+    },
+    "confidence": {
+      "type": "object",
+      "required": ["value", "basis", "assessor", "assessed_at"],
+      "properties": {
+        "assessed_at": {"type": "string", "format": "date-time"},
+        "assessor": {"$ref": "#/$defs/identity"},
+        "basis": {"type": "string", "minLength": 1},
+        "value": {"type": "number", "minimum": 0, "maximum": 1}
+      },
+      "additionalProperties": false
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["deadline", "max_depth", "allowed_effects", "approval_required"],
+      "properties": {
+        "allowed_effects": {"type": "array", "items": {"enum": ["read", "propose", "execute", "external"]}, "minItems": 1, "uniqueItems": true},
+        "approval_required": {"type": "boolean"},
+        "budget": {
+          "type": "object",
+          "required": ["unit", "limit"],
+          "properties": {"limit": {"type": "number", "minimum": 0}, "unit": {"type": "string", "minLength": 1}},
+          "additionalProperties": false
+        },
+        "data_scope_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "uniqueItems": true},
+        "deadline": {"type": "string", "format": "date-time"},
+        "max_depth": {"type": "integer", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "context_ref": {
+      "type": "object",
+      "required": ["ref", "purpose"],
+      "properties": {
+        "expires_at": {"type": "string", "format": "date-time"},
+        "purpose": {"type": "string", "minLength": 1},
+        "ref": {"$ref": "#/$defs/versioned_ref"},
+        "scope_ref": {"$ref": "#/$defs/versioned_ref"}
+      },
+      "additionalProperties": false
+    },
+    "conversation": {
+      "type": "object",
+      "required": ["objective", "initiator", "scope_refs"],
+      "properties": {
+        "coordinator": {"$ref": "#/$defs/identity"},
+        "initiator": {"$ref": "#/$defs/identity"},
+        "objective": {"type": "string", "minLength": 1},
+        "scope_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "minItems": 1, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["outcome", "proposal_ref", "proposal_digest", "policy_ref", "approver"],
+      "properties": {
+        "approver": {"$ref": "#/$defs/identity"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "outcome": {"enum": ["approved", "denied"]},
+        "policy_ref": {"$ref": "#/$defs/versioned_ref"},
+        "proposal_digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "proposal_ref": {"$ref": "#/$defs/versioned_ref"},
+        "rationale": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "delegation": {
+      "type": "object",
+      "required": ["parent_conversation_id", "parent_act_id", "depth", "on_behalf_of", "authority_ref"],
+      "properties": {
+        "authority_ref": {"$ref": "#/$defs/versioned_ref"},
+        "depth": {"type": "integer", "minimum": 1},
+        "on_behalf_of": {"$ref": "#/$defs/identity"},
+        "parent_act_id": {"type": "string", "minLength": 1},
+        "parent_conversation_id": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "expected_output": {
+      "type": "object",
+      "required": ["required_sections", "evidence_required"],
+      "properties": {
+        "evidence_required": {"type": "boolean"},
+        "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"},
+        "required_sections": {
+          "type": "array",
+          "items": {"enum": ["assertions", "unknowns", "evidence", "decision", "outcome"]},
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "schema_ref": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "human_rendering": {
+      "type": "object",
+      "required": ["language", "text", "normative"],
+      "properties": {
+        "language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"},
+        "normative": {"const": false},
+        "text": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "identity": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:(repository|component|agent|knowledge|assertion|relationship|resource|capability|contract|policy|event|event-type|workflow|federation|specification|profile|schema|test-suite|vocabulary|extension|transport|predicate|context|entity|concept|property|system|authority|grant|credential|trust|revocation|provenance|workspace|channel-binding|deployment|decision|incident|environment|design-token|design-component|design-rule|design-exception|design-conformance-report|operational-standard|ceo-decision-record|deploy-impact-report|role-contract|management-plan|monitored-deployment|migration-parameters|source-requirements|source-inventory|migration-plan|cutover-record):[a-z0-9._/-]+$"},
+    "input": {
+      "type": "object",
+      "required": ["name", "classification"],
+      "properties": {
+        "classification": {"enum": ["public", "internal", "confidential", "restricted"]},
+        "name": {"type": "string", "minLength": 1},
+        "ref": {"$ref": "#/$defs/versioned_ref"},
+        "schema_ref": {"type": "string", "minLength": 1},
+        "value": {}
+      },
+      "oneOf": [{"required": ["ref"]}, {"required": ["value"]}],
+      "additionalProperties": false
+    },
+    "outcome": {
+      "type": "object",
+      "required": ["status", "summary"],
+      "properties": {
+        "status": {"enum": ["satisfied", "partial", "unresolved", "rejected", "cancelled", "expired", "failed"]},
+        "summary": {"type": "string", "minLength": 1},
+        "unresolved_unknown_ids": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+      },
+      "additionalProperties": false
+    },
+    "progress": {
+      "type": "object",
+      "required": ["stage", "completed_refs", "pending_refs"],
+      "properties": {
+        "completed_refs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "next_deadline": {"type": "string", "format": "date-time"},
+        "pending_refs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "stage": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "proposal": {
+      "type": "object",
+      "required": ["ref", "kind", "summary", "subject_refs", "evidence_refs", "digest"],
+      "properties": {
+        "digest": {"type": "string", "pattern": "^sha256:[a-f0-9]{64}$"},
+        "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "uniqueItems": true},
+        "impact_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "uniqueItems": true},
+        "kind": {"enum": ["knowledge_update", "system_change", "operational_action", "decision"]},
+        "ref": {"$ref": "#/$defs/versioned_ref"},
+        "subject_refs": {"type": "array", "items": {"$ref": "#/$defs/versioned_ref"}, "minItems": 1, "uniqueItems": true},
+        "summary": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "unknown": {
+      "type": "object",
+      "required": ["id", "question", "reason", "blocking"],
+      "properties": {
+        "blocking": {"type": "boolean"},
+        "id": {"type": "string", "minLength": 1},
+        "owner_ref": {"$ref": "#/$defs/identity"},
+        "question": {"type": "string", "minLength": 1},
+        "reason": {"enum": ["not_observed", "not_authorized", "not_available", "conflicting", "stale", "out_of_scope"]}
+      },
+      "additionalProperties": false
+    },
+    "versioned_ref": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:(repository|component|agent|knowledge|assertion|relationship|resource|capability|contract|policy|event|event-type|workflow|federation|specification|profile|schema|test-suite|vocabulary|extension|transport|predicate|context|entity|concept|property|system|authority|grant|credential|trust|revocation|provenance|workspace|channel-binding|deployment|decision|incident|environment|design-token|design-component|design-rule|design-exception|design-conformance-report|operational-standard|ceo-decision-record|deploy-impact-report|role-contract|management-plan|monitored-deployment|migration-parameters|source-requirements|source-inventory|migration-plan|cutover-record):[a-z0-9._/-]+(@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))?$"}
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:orchestrator-ledger-entry@0.1.0",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "kind",
+    "what",
+    "occurred_at",
+    "recorded_at",
+    "actor_ref",
+    "area",
+    "scope",
+    "version",
+    "state"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "demand",
+        "ceo-decision",
+        "execution",
+        "deploy",
+        "incident",
+        "customer-pain",
+        "conformance-measure",
+        "migration",
+        "mcp-call",
+        "approval",
+        "escalation",
+        "reconciliation",
+        "correction"
+      ]
+    },
+    "what": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor_ref": {
+      "type": "string"
+    },
+    "area": {
+      "enum": [
+        "development",
+        "mcp-service",
+        "presentation",
+        "support",
+        "implementation",
+        "deploy",
+        "conformance",
+        "migration",
+        "operation",
+        "other-declared"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "unit_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "franchise_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repository_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_only": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "freshness_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "supersedes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "RECORDED",
+        "SUPERSEDED",
+        "CURRENT",
+        "STALE",
+        "CONFLICTING",
+        "RECONCILED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

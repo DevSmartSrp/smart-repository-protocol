@@ -1,0 +1,14 @@
+repository: "urn:srp:srp.example.org:repository:payment-api"
+agent: "urn:srp:srp.example.org:agent:payment-api/especialista"
+ownership_mode: "repository-scoped"
+read:
+  - "código, .srp/ e documentação deste exemplo"
+propose:
+  - "mudanças como System Change em .srp/changes/"
+requires_human_approval:
+  - "mudança incompatível no contrato de autorização"
+never:
+  - "tratar silêncio como aprovação"
+  - "registrar segredo em texto claro"
+stop_and_ask_when:
+  - "referência não resolve para registro declarado"

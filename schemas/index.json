@@ -1,0 +1,481 @@
+{
+  "count": 78,
+  "schemas": [
+    {
+      "name": "manifest",
+      "group": "core-0.7",
+      "id": "urn:srp:srp.example.org:schema:manifest@0.1.0"
+    },
+    {
+      "name": "knowledge-object",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:knowledge-object@0.1.0"
+    },
+    {
+      "name": "version",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:version@0.1.0"
+    },
+    {
+      "name": "entity",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:entity@0.1.0"
+    },
+    {
+      "name": "concept",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:concept@0.1.0"
+    },
+    {
+      "name": "assertion",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:assertion@0.1.0"
+    },
+    {
+      "name": "relationship",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:relationship@0.1.0"
+    },
+    {
+      "name": "provenance",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:provenance@0.1.0"
+    },
+    {
+      "name": "context",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:context@0.1.0"
+    },
+    {
+      "name": "property",
+      "group": "knowledge-IV",
+      "id": "urn:srp:srp.example.org:schema:property@0.1.0"
+    },
+    {
+      "name": "authorization-grant",
+      "group": "security-XVII",
+      "id": "urn:srp:srp.example.org:schema:authorization-grant@0.1.0"
+    },
+    {
+      "name": "security-event",
+      "group": "security-XVII",
+      "id": "urn:srp:srp.example.org:schema:security-event@0.1.0"
+    },
+    {
+      "name": "agent",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:agent@0.1.0"
+    },
+    {
+      "name": "capability",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:capability@0.1.0"
+    },
+    {
+      "name": "execution",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:execution@0.1.0"
+    },
+    {
+      "name": "workflow",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:workflow@0.1.0"
+    },
+    {
+      "name": "event",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:event@0.1.0"
+    },
+    {
+      "name": "resource",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:resource@0.1.0"
+    },
+    {
+      "name": "policy",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:policy@0.1.0"
+    },
+    {
+      "name": "message",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:message@0.1.0"
+    },
+    {
+      "name": "discovery-descriptor",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:discovery-descriptor@0.1.0"
+    },
+    {
+      "name": "error",
+      "group": "core-0.11",
+      "id": "urn:srp:srp.example.org:schema:error@0.1.0"
+    },
+    {
+      "name": "agent-conversation",
+      "group": "conversation-0.18",
+      "id": "urn:srp:srp.example.org:schema:agent-conversation@0.1.0"
+    },
+    {
+      "name": "agent-descriptor",
+      "group": "agent-product-0.20",
+      "id": "urn:srp:srp.example.org:schema:agent-descriptor@0.1.0"
+    },
+    {
+      "name": "workspace",
+      "group": "agent-product-0.20",
+      "id": "urn:srp:srp.example.org:schema:workspace@0.1.0"
+    },
+    {
+      "name": "channel-binding",
+      "group": "agent-product-0.20",
+      "id": "urn:srp:srp.example.org:schema:channel-binding@0.1.0"
+    },
+    {
+      "name": "deployment",
+      "group": "deploy-0.21",
+      "id": "urn:srp:srp.example.org:schema:deployment@0.1.0"
+    },
+    {
+      "name": "decision-record",
+      "group": "company-0.22",
+      "id": "urn:srp:srp.example.org:schema:decision-record@0.1.0"
+    },
+    {
+      "name": "incident-record",
+      "group": "company-0.22",
+      "id": "urn:srp:srp.example.org:schema:incident-record@0.1.0"
+    },
+    {
+      "name": "design-token",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-token@0.1.0"
+    },
+    {
+      "name": "design-component",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-component@0.1.0"
+    },
+    {
+      "name": "design-rule",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-rule@0.1.0"
+    },
+    {
+      "name": "design-exception",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-exception@0.1.0"
+    },
+    {
+      "name": "design-conformance-report",
+      "group": "design-0.24",
+      "id": "urn:srp:srp.example.org:schema:design-conformance-report@0.1.0"
+    },
+    {
+      "name": "repository-environment",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:repository-environment@0.1.0"
+    },
+    {
+      "name": "demand-plan",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:demand-plan@0.1.0"
+    },
+    {
+      "name": "partition-lock",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:partition-lock@0.1.0"
+    },
+    {
+      "name": "routine-schedule",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:routine-schedule@0.1.0"
+    },
+    {
+      "name": "operational-standard",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:operational-standard@0.1.0"
+    },
+    {
+      "name": "ceo-decision-record",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:ceo-decision-record@0.1.0"
+    },
+    {
+      "name": "deploy-impact-report",
+      "group": "orchestrator-0.25",
+      "id": "urn:srp:srp.example.org:schema:deploy-impact-report@0.1.0"
+    },
+    {
+      "name": "role-contract",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:role-contract@0.1.0"
+    },
+    {
+      "name": "management-plan",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:management-plan@0.1.0"
+    },
+    {
+      "name": "environment-state",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:environment-state@0.1.0"
+    },
+    {
+      "name": "monitored-deployment",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:monitored-deployment@0.1.0"
+    },
+    {
+      "name": "repository-conformance-report",
+      "group": "roles-0.26",
+      "id": "urn:srp:srp.example.org:schema:repository-conformance-report@0.1.0"
+    },
+    {
+      "name": "source-inventory",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:source-inventory@0.1.0"
+    },
+    {
+      "name": "migration-plan",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:migration-plan@0.1.0"
+    },
+    {
+      "name": "cutover-record",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:cutover-record@0.1.0"
+    },
+    {
+      "name": "migration-parameters",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:migration-parameters@0.1.0"
+    },
+    {
+      "name": "source-requirements",
+      "group": "migration-0.27",
+      "id": "urn:srp:srp.example.org:schema:source-requirements@0.1.0"
+    },
+    {
+      "name": "execution-topology",
+      "group": "nuvem-0.28",
+      "id": "urn:srp:srp.example.org:schema:execution-topology@0.1.0"
+    },
+    {
+      "name": "orchestrator-service",
+      "group": "nuvem-0.28",
+      "id": "urn:srp:srp.example.org:schema:orchestrator-service@0.1.0"
+    },
+    {
+      "name": "executor-task",
+      "group": "nuvem-0.28",
+      "id": "urn:srp:srp.example.org:schema:executor-task@0.1.0"
+    },
+    {
+      "name": "access-scope",
+      "group": "access-0.29",
+      "id": "urn:srp:srp.example.org:schema:access-scope@0.1.0"
+    },
+    {
+      "name": "permission-matrix",
+      "group": "access-0.29",
+      "id": "urn:srp:srp.example.org:schema:permission-matrix@0.1.0"
+    },
+    {
+      "name": "entry-service-binding",
+      "group": "access-0.29",
+      "id": "urn:srp:srp.example.org:schema:entry-service-binding@0.1.0"
+    },
+    {
+      "name": "edge-signal",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:edge-signal@0.1.0"
+    },
+    {
+      "name": "area-state",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:area-state@0.1.0"
+    },
+    {
+      "name": "customer-pain",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:customer-pain@0.1.0"
+    },
+    {
+      "name": "mcp-service-governance",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:mcp-service-governance@0.1.0"
+    },
+    {
+      "name": "orchestrator-ledger-entry",
+      "group": "unified-0.30",
+      "id": "urn:srp:srp.example.org:schema:orchestrator-ledger-entry@0.1.0"
+    },
+    {
+      "name": "mcp-tool-exposure",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-tool-exposure@0.1.0"
+    },
+    {
+      "name": "mcp-consumer-grant",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-consumer-grant@0.1.0"
+    },
+    {
+      "name": "mcp-verification-target",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-verification-target@0.1.0"
+    },
+    {
+      "name": "mcp-verification-run",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-verification-run@0.1.0"
+    },
+    {
+      "name": "mcp-verification-finding",
+      "group": "mcp-0.31",
+      "id": "urn:srp:srp.example.org:schema:mcp-verification-finding@0.1.0"
+    },
+    {
+      "name": "video-service-binding",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:video-service-binding@0.1.0"
+    },
+    {
+      "name": "content-data-source",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:content-data-source@0.1.0"
+    },
+    {
+      "name": "video-production",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:video-production@0.1.0"
+    },
+    {
+      "name": "publication-record",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:publication-record@0.1.0"
+    },
+    {
+      "name": "repercussion-report",
+      "group": "video-0.32",
+      "id": "urn:srp:srp.example.org:schema:repercussion-report@0.1.0"
+    },
+    {
+      "name": "provider-key-registration",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:provider-key-registration@0.1.0"
+    },
+    {
+      "name": "model-catalog-entry",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-catalog-entry@0.1.0"
+    },
+    {
+      "name": "model-routing-decision",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-routing-decision@0.1.0"
+    },
+    {
+      "name": "model-usage-cost-record",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-usage-cost-record@0.1.0"
+    },
+    {
+      "name": "model-benchmark-result",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-benchmark-result@0.1.0"
+    },
+    {
+      "name": "model-outcome-learning-record",
+      "group": "model-0.34",
+      "id": "urn:srp:srp.example.org:schema:model-outcome-learning-record@0.1.0"
+    }
+  ],
+  "errors": [
+    {
+      "code": "SRP-VAL-001",
+      "identity": "urn:srp:srp.example.org:error:srp-val-001@0.1.0"
+    },
+    {
+      "code": "SRP-ID-001",
+      "identity": "urn:srp:srp.example.org:error:srp-id-001@0.1.0"
+    },
+    {
+      "code": "SRP-ID-002",
+      "identity": "urn:srp:srp.example.org:error:srp-id-002@0.1.0"
+    },
+    {
+      "code": "SRP-AUTH-001",
+      "identity": "urn:srp:srp.example.org:error:srp-auth-001@0.1.0"
+    },
+    {
+      "code": "SRP-AUTH-002",
+      "identity": "urn:srp:srp.example.org:error:srp-auth-002@0.1.0"
+    },
+    {
+      "code": "SRP-AUTH-003",
+      "identity": "urn:srp:srp.example.org:error:srp-auth-003@0.1.0"
+    },
+    {
+      "code": "SRP-VER-001",
+      "identity": "urn:srp:srp.example.org:error:srp-ver-001@0.1.0"
+    },
+    {
+      "code": "SRP-EXE-001",
+      "identity": "urn:srp:srp.example.org:error:srp-exe-001@0.1.0"
+    },
+    {
+      "code": "SRP-EXE-002",
+      "identity": "urn:srp:srp.example.org:error:srp-exe-002@0.1.0"
+    },
+    {
+      "code": "SRP-FED-001",
+      "identity": "urn:srp:srp.example.org:error:srp-fed-001@0.1.0"
+    },
+    {
+      "code": "SRP-SEC-001",
+      "identity": "urn:srp:srp.example.org:error:srp-sec-001@0.1.0"
+    },
+    {
+      "code": "SRP-RATE-001",
+      "identity": "urn:srp:srp.example.org:error:srp-rate-001@0.1.0"
+    },
+    {
+      "code": "SRP-VAL-002",
+      "identity": "urn:srp:srp.example.org:error:srp-val-002@0.1.0"
+    },
+    {
+      "code": "SRP-VAL-003",
+      "identity": "urn:srp:srp.example.org:error:srp-val-003@0.1.0"
+    },
+    {
+      "code": "SRP-VER-002",
+      "identity": "urn:srp:srp.example.org:error:srp-ver-002@0.1.0"
+    },
+    {
+      "code": "SRP-VER-003",
+      "identity": "urn:srp:srp.example.org:error:srp-ver-003@0.1.0"
+    },
+    {
+      "code": "SRP-VER-004",
+      "identity": "urn:srp:srp.example.org:error:srp-ver-004@0.1.0"
+    },
+    {
+      "code": "SRP-FED-002",
+      "identity": "urn:srp:srp.example.org:error:srp-fed-002@0.1.0"
+    },
+    {
+      "code": "SRP-FED-003",
+      "identity": "urn:srp:srp.example.org:error:srp-fed-003@0.1.0"
+    },
+    {
+      "code": "SRP-EXE-003",
+      "identity": "urn:srp:srp.example.org:error:srp-exe-003@0.1.0"
+    },
+    {
+      "code": "SRP-EXE-004",
+      "identity": "urn:srp:srp.example.org:error:srp-exe-004@0.1.0"
+    }
+  ]
+}

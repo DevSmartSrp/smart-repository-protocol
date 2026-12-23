@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:message@0.1.0",
+  "title": "SRP Communication Message",
+  "type": "object",
+  "required": ["protocol", "version", "id", "type", "sender", "created_at", "content"],
+  "properties": {
+    "protocol": {"const": "SRP"},
+    "version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "id": {"type": "string", "minLength": 1},
+    "type": {"type": "string", "minLength": 1},
+    "sender": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:(repository|component|agent|knowledge|assertion|relationship|resource|capability|contract|policy|event|event-type|workflow|federation|specification|profile|schema|test-suite|vocabulary|extension|transport|predicate|context|entity|concept|property|system|authority|grant|credential|trust|revocation|provenance|workspace|channel-binding|deployment|decision|incident|environment|design-token|design-component|design-rule|design-exception|design-conformance-report|operational-standard|ceo-decision-record|deploy-impact-report|role-contract|management-plan|monitored-deployment|migration-parameters|source-requirements|source-inventory|migration-plan|cutover-record):[a-z0-9._/-]+$"},
+    "recipient": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:(repository|component|agent|knowledge|assertion|relationship|resource|capability|contract|policy|event|event-type|workflow|federation|specification|profile|schema|test-suite|vocabulary|extension|transport|predicate|context|entity|concept|property|system|authority|grant|credential|trust|revocation|provenance|workspace|channel-binding|deployment|decision|incident|environment|design-token|design-component|design-rule|design-exception|design-conformance-report|operational-standard|ceo-decision-record|deploy-impact-report|role-contract|management-plan|monitored-deployment|migration-parameters|source-requirements|source-inventory|migration-plan|cutover-record):[a-z0-9._/-]+$"},
+    "conversation_id": {"type": "string", "minLength": 1},
+    "correlation_id": {"type": "string", "minLength": 1},
+    "causation_id": {"type": ["string", "null"], "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "content": {
+      "type": "object",
+      "required": ["media_type", "payload"],
+      "properties": {
+        "media_type": {"type": "string", "minLength": 1},
+        "schema": {"type": "string", "minLength": 1},
+        "payload": {"type": "object"}
+      },
+      "additionalProperties": false
+    },
+    "delivery": {
+      "type": "object",
+      "properties": {
+        "mode": {"enum": ["sync", "async", "event"]},
+        "ack_required": {"type": "boolean"},
+        "priority": {"enum": ["low", "normal", "high", "critical"]}
+      },
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "required": ["key_id", "algorithm", "value"],
+      "properties": {
+        "key_id": {"type": "string", "minLength": 1},
+        "algorithm": {"const": "Ed25519"},
+        "value": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {"pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*\\.[a-z0-9]+(-[a-z0-9]+)*$"}
+    }
+  },
+  "additionalProperties": false
+}

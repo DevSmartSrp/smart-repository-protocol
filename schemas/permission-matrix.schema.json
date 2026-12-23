@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:permission-matrix@0.1.0",
+  "type": "object",
+  "required": [
+    "matrix_id",
+    "version",
+    "default",
+    "rules",
+    "approved_by",
+    "approved_at"
+  ],
+  "properties": {
+    "matrix_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "default": {
+      "const": "deny"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "access_type",
+          "action",
+          "decision"
+        ],
+        "properties": {
+          "access_type": {
+            "enum": [
+              "public-no-login",
+              "unit-client",
+              "franchise",
+              "admin",
+              "developer"
+            ]
+          },
+          "action": {
+            "enum": [
+              "ask-public",
+              "ask-scope",
+              "request-demand",
+              "execute-task",
+              "approve",
+              "deploy",
+              "administer-users",
+              "administer-rules",
+              "view-audit-costs"
+            ]
+          },
+          "decision": {
+            "enum": [
+              "allow",
+              "allow-in-scope",
+              "allow-with-approval",
+              "deny"
+            ]
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

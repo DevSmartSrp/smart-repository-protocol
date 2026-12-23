@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:model-outcome-learning-record@0.1.0",
+  "type": "object",
+  "required": [
+    "record_id",
+    "demand_ref",
+    "routing_decision_ref",
+    "classified_difficulty",
+    "observed_difficulty",
+    "outcome",
+    "quality",
+    "actual_cost_usd",
+    "elapsed_ms",
+    "rework_count",
+    "escalation_count",
+    "self_assessment",
+    "recorded_at"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "demand_ref": {
+      "type": "string"
+    },
+    "routing_decision_ref": {
+      "type": "string"
+    },
+    "classified_difficulty": {
+      "enum": [
+        "simple",
+        "routine",
+        "complex",
+        "critical"
+      ]
+    },
+    "observed_difficulty": {
+      "enum": [
+        "simple",
+        "routine",
+        "complex",
+        "critical"
+      ]
+    },
+    "outcome": {
+      "enum": [
+        "success",
+        "failure",
+        "partial"
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "validator_passed",
+        "tests_passed",
+        "tests_total",
+        "accepted"
+      ],
+      "properties": {
+        "validator_passed": {
+          "type": "boolean"
+        },
+        "tests_passed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tests_total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "repercussion_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "actual_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "elapsed_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "rework_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "escalation_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "self_assessment": {
+      "type": "object",
+      "required": [
+        "harder_than_expected",
+        "missing_context",
+        "recommended_tier",
+        "confidence"
+      ],
+      "properties": {
+        "harder_than_expected": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_context": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommended_tier": {
+          "enum": [
+            "simple",
+            "intermediate",
+            "specialized",
+            "top-critical"
+          ]
+        },
+        "confidence": {
+          "type": "object",
+          "required": [
+            "value",
+            "basis",
+            "assessor",
+            "assessed_at"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "basis": {
+              "type": "string"
+            },
+            "assessor": {
+              "type": "string"
+            },
+            "assessed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "learning_proposal_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

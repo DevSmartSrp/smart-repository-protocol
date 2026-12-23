@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:execution@0.1.0",
+  "type": "object",
+  "required": [
+    "id",
+    "status",
+    "requestedBy",
+    "operation"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "RECEIVED",
+        "ACCEPTED",
+        "RUNNING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED",
+        "EXPIRED"
+      ]
+    },
+    "requestedBy": {
+      "type": "string"
+    },
+    "operation": {
+      "type": "string"
+    },
+    "correlationId": {
+      "type": "string"
+    },
+    "result": {},
+    "error": {
+      "type": "object",
+      "required": [
+        "code"
+      ],
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

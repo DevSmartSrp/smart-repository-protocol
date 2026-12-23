@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:repository-environment@0.1.0",
+  "title": "SRP Repository Environment",
+  "type": "object",
+  "required": ["id", "repository", "version", "image", "commands", "limits", "network", "credentials", "partitions"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:environment:[a-z0-9./-]+$" },
+    "repository": { "type": "string" },
+    "version": { "type": "string" },
+    "image": {
+      "type": "object",
+      "required": ["reference", "digest"],
+      "properties": {
+        "reference": { "type": "string" },
+        "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "tools": { "type": "array", "items": { "type": "object", "required": ["name", "version"], "properties": { "name": { "type": "string" }, "version": { "type": "string" } }, "additionalProperties": false } },
+    "commands": {
+      "type": "object",
+      "required": ["build", "run", "test", "lint"],
+      "properties": {
+        "build": { "type": "string" }, "run": { "type": "string" },
+        "test": { "type": "string" }, "lint": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "required": ["max_minutes", "max_cost", "cpu", "memory_mb"],
+      "properties": {
+        "max_minutes": { "type": "number", "exclusiveMinimum": 0 },
+        "max_cost": { "type": "number", "minimum": 0 },
+        "cpu": { "type": "number", "exclusiveMinimum": 0 },
+        "memory_mb": { "type": "integer", "minimum": 128 }
+      },
+      "additionalProperties": false
+    },
+    "network": {
+      "type": "object",
+      "required": ["default", "allow"],
+      "properties": {
+        "default": { "const": "deny" },
+        "allow": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "credentials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "scope", "ttl_minutes"],
+        "properties": {
+          "name": { "type": "string" },
+          "scope": { "type": "string" },
+          "ttl_minutes": { "type": "number", "exclusiveMinimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "partitions": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "placement": { "type": "string", "enum": ["cloud", "local", "either"] },
+    "data_classification": { "type": "string" }
+  },
+  "additionalProperties": false
+}

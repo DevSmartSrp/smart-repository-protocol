@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:migration-parameters@0.1.0",
+  "title": "Migration Parameters — parâmetros de entrada da migração (seção 3.3)",
+  "type": "object",
+  "required": [
+    "id",
+    "tenant",
+    "owners",
+    "repositories",
+    "windows",
+    "budget",
+    "data_policy",
+    "version"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:migration-parameters:[a-z0-9._/-]+$"
+    },
+    "tenant": {
+      "type": "string"
+    },
+    "owners": {
+      "type": "object",
+      "required": [
+        "migration"
+      ],
+      "properties": {
+        "migration": {
+          "type": "string"
+        },
+        "design": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "repositories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "access",
+          "criticality",
+          "cutover_threshold"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "read-only",
+              "read-write-approved-stage"
+            ]
+          },
+          "criticality": {
+            "type": "string",
+            "enum": [
+              "baixa",
+              "media",
+              "media-alta",
+              "alta",
+              "critica"
+            ]
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "build",
+                "run",
+                "test",
+                "lint"
+              ]
+            }
+          },
+          "cutover_threshold": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "provenance",
+          "missing_action"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "value_ref": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "string",
+            "enum": [
+              "provided",
+              "inferred-marked",
+              "asked",
+              "default-approved"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "missing_action": {
+            "type": "string",
+            "enum": [
+              "infer-marked",
+              "ask",
+              "block-stage",
+              "optional"
+            ]
+          },
+          "secret_value": {
+            "type": "null",
+            "description": "MUST ser null/ausente: segredo nunca é parâmetro, só referência"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "windows": {
+      "type": "object",
+      "required": [
+        "cutover"
+      ],
+      "properties": {
+        "conversion": {
+          "type": "string"
+        },
+        "cutover": {
+          "type": "string"
+        },
+        "coexistence_max_days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "owner",
+        "alert_at_percent"
+      ],
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "alert_at_percent": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    },
+    "data_policy": {
+      "type": "object",
+      "required": [
+        "secrets"
+      ],
+      "properties": {
+        "read_scope": {
+          "type": "string"
+        },
+        "secrets": {
+          "type": "string",
+          "const": "reference-only"
+        },
+        "retention": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "never_automatic": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "additionalProperties": false
+}

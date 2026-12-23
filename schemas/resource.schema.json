@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:resource@0.1.0",
+  "type": "object",
+  "required": ["id", "type"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:resource:[a-z0-9._/-]+$"},
+    "type": {"const": "resource"},
+    "owner": {"type": "string"},
+    "version": {"type": "string"},
+    "digest": {"type": "string"}
+  },
+  "additionalProperties": false
+}

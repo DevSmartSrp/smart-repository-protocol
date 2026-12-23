@@ -1,0 +1,5 @@
+{
+  "description": "Troque pela identidade estável do componente principal do seu repositório. Identidade nunca é reutilizada e não carrega versão.",
+  "identity": "urn:srp:srp.example.org:component:meu-repositorio/principal",
+  "name": "Componente principal"
+}

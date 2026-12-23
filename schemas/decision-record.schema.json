@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:decision-record@0.1.0",
+  "type": "object",
+  "required": ["id", "context", "alternatives", "choice",
+               "consequences", "responsible", "state"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:decision:[a-z0-9._/-]+$" },
+    "context": { "type": "string", "minLength": 1 },
+    "alternatives": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["option", "assessment"],
+        "properties": {
+          "option": { "type": "string" },
+          "assessment": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "choice": { "type": "string", "minLength": 1 },
+    "consequences": { "type": "array", "items": { "type": "string" } },
+    "responsible": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "review_by": { "type": "string", "format": "date-time" },
+    "superseded_by": { "type": ["string", "null"] },
+    "state": { "enum": ["PROPOSED", "DECIDED", "EFFECTIVE", "REVISITED", "SUPERSEDED"] }
+  },
+  "additionalProperties": false
+}

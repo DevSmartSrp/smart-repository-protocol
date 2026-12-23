@@ -1,0 +1,32 @@
+# Contrato do agente — copie para .srp/agent-contract.yaml e ajuste.
+# Declara o que um agente pode ler, propor e alterar neste repositório,
+# o que exige aprovação humana e quando ele deve parar e perguntar
+# (especificação, Parte 0.7 e Agent Responsibility Contract).
+# Sem este contrato, o agente fica limitado a leitura; ausência de
+# política nunca significa permissão — significa negar por padrão.
+repository: "urn:srp:srp.example.org:repository:meu-repositorio"
+agent: "urn:srp:srp.example.org:agent:meu-repositorio/especialista"
+ownership_mode: "repository-scoped"
+read:
+  - "código, .srp/, documentação e histórico do repositório"
+propose:
+  - "mudanças como System Change em .srp/changes/, com intenção, afetados e evidências"
+modify_without_approval:
+  - "correções locais sem efeito em contrato público, com testes e evidência registrados"
+requires_human_approval:
+  - "mudança incompatível (breaking) em contrato público"
+  - "deploy em produção"
+  - "gasto, envio externo ou publicação"
+  - "alteração de política, permissão ou deste contrato"
+never:
+  - "usar ou registrar segredo em texto claro; segredo só por referência"
+  - "tratar silêncio como aprovação"
+  - "inventar regra onde a especificação é ambígua; registrar desconhecido formal"
+stop_and_ask_when:
+  - "referência não resolve para registro declarado"
+  - "impacto em consumidor desconhecido não pode ser descartado"
+  - "conhecimento necessário está vencido ou sem proveniência"
+done_criteria:
+  - "validador SRP conforme no repositório"
+  - "testes declarados no manifesto executados com evidência"
+  - "System Change registrada quando contrato público muda"

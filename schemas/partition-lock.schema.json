@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:partition-lock@0.1.0",
+  "title": "SRP Partition Lock",
+  "type": "object",
+  "required": ["id", "repository", "partition", "holder", "demand", "acquired_at", "expires_at", "status"],
+  "properties": {
+    "id": { "type": "string" },
+    "repository": { "type": "string" },
+    "partition": { "type": "string" },
+    "holder": { "type": "string" },
+    "demand": { "type": "string" },
+    "acquired_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "status": { "type": "string", "enum": ["HELD", "QUEUED", "RELEASED", "EXPIRED", "REVOKED"] },
+    "queue_position": { "type": "integer", "minimum": 1 }
+  },
+  "additionalProperties": false
+}

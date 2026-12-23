@@ -1,0 +1,38 @@
+SRP — Smart Repository Protocol
+Copyright 2026 Marcus Frossard Teixeira
+
+O SRP é open-source. Os créditos de autoria são exigidos: ao compartilhar,
+adaptar ou redistribuir material deste repositório, preserve a atribuição a
+Marcus Frossard Teixeira, conforme a licença aplicável a cada material.
+
+Linha-modelo de atribuição (pronta para copiar):
+
+  SRP — Smart Repository Protocol, criado por Marcus Frossard Teixeira, licenciado sob CC BY 4.0 / Apache-2.0 conforme o material.
+
+Mapa de licenças deste repositório
+-----------------------------------
+
+- Especificação e documentação (site/, docs/ e demais textos): Creative Commons
+  Attribution 4.0 International (CC BY 4.0), de Marcus Frossard Teixeira.
+  Texto legal integral em LICENSES/CC-BY-4.0.txt. Ao compartilhar o
+  material, inclusive adaptado e para qualquer fim, inclusive comercial:
+  dê crédito a Marcus Frossard Teixeira, forneça um link para a licença e
+  indique se foram feitas alterações.
+
+- Schemas e validador de referência (schemas/, validator/): Apache License
+  2.0, de Marcus Frossard Teixeira. Texto completo em LICENSE e
+  LICENSES/Apache-2.0.txt. Nas redistribuições, preserve o aviso de
+  copyright, o texto da licença e este NOTICE.
+
+Crédito é atribuição de autoria: não é propaganda, não exige destaque em
+tela de produto e não significa endosso, patrocínio ou aprovação de
+Marcus Frossard Teixeira ao uso feito do material.
+
+Reserva de nome e selo
+----------------------
+
+Nenhuma das licenças acima concede direito sobre o nome SRP / Smart
+Repository Protocol, nem sobre o selo de conformidade SRP.
+Implementar o protocolo é livre, inclusive em produto comercial ou fechado,
+respeitadas as licenças e os créditos acima. Dizer-se oficial ou certificado
+SRP exige passar nos testes oficiais de conformidade. Ver TRADEMARK.md.

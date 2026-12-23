@@ -1,0 +1,12 @@
+{
+  "compatibility": "compatible",
+  "consumers": [
+    "urn:srp:srp.example.org:repository:outro-repositorio"
+  ],
+  "identity": "urn:srp:srp.example.org:contract:meu-repositorio/api-publica",
+  "operations": [
+    "troque-pelas-operacoes-publicas-do-contrato"
+  ],
+  "provider": "urn:srp:srp.example.org:component:meu-repositorio/principal",
+  "version": "1.0.0"
+}

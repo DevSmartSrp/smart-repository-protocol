@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:customer-pain@0.1.0",
+  "type": "object",
+  "required": [
+    "pain_id",
+    "origin",
+    "scope",
+    "theme",
+    "reported_at",
+    "classification",
+    "state"
+  ],
+  "properties": {
+    "pain_id": {
+      "type": "string"
+    },
+    "origin": {
+      "enum": [
+        "unit-client",
+        "franchise",
+        "support",
+        "presentation-use",
+        "commercial",
+        "public-no-login"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "unit_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "franchise_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "public_only": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "theme": {
+      "type": "string"
+    },
+    "reported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "data_class",
+        "purpose"
+      ],
+      "properties": {
+        "data_class": {
+          "type": "string"
+        },
+        "purpose": {
+          "type": "string"
+        },
+        "perceived_severity": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "retention_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "affected_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "root_cause_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "treatment_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recurrence_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "REPORTED",
+        "CLASSIFIED",
+        "LINKED",
+        "IN_TREATMENT",
+        "RESOLVED",
+        "RECURRENT",
+        "PROPOSAL",
+        "CLOSED_WITHOUT_FIX"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

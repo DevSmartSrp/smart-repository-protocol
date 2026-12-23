@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:deployment@0.1.0",
+  "type": "object",
+  "required": ["id", "unit", "artifact", "environment", "strategy",
+               "preconditions", "approval", "rollback", "state"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:deployment:[a-z0-9._/-]+$" },
+    "unit": { "type": "string" },
+    "system_change": { "type": ["string", "null"] },
+    "artifact": {
+      "type": "object",
+      "required": ["digest", "signature", "provenance"],
+      "properties": {
+        "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "signature": { "type": "string", "minLength": 1 },
+        "provenance": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "environment": { "type": "string", "minLength": 1 },
+    "strategy": { "enum": ["canary", "blue-green", "direct"] },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["check", "result", "evidence"],
+        "properties": {
+          "check": { "type": "string" },
+          "result": { "enum": ["passed", "failed", "unknown"] },
+          "evidence": { "type": "string" }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "approval": {
+      "type": "object",
+      "required": ["proposed_by", "approved_by", "proposal_digest"],
+      "properties": {
+        "proposed_by": { "type": "string" },
+        "approved_by": { "type": ["string", "null"] },
+        "proposal_digest": { "type": "string" },
+        "valid_until": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "rollback": {
+      "type": "object",
+      "required": ["previous_digest", "criteria"],
+      "properties": {
+        "previous_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "criteria": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "automatic": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "state": { "enum": ["PROPOSED", "VERIFIED", "APPROVED", "DEPLOYING",
+                        "OBSERVING", "COMPLETED", "ROLLED_BACK",
+                        "FAILED", "REJECTED", "EXPIRED"] }
+  },
+  "additionalProperties": false
+}

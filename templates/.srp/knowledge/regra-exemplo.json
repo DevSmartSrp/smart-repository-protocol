@@ -1,0 +1,24 @@
+{
+  "confidence": {
+    "assessed_at": "2026-12-23T00:00:00Z",
+    "assessor": "urn:srp:srp.example.org:repository:meu-repositorio",
+    "basis": "Troque pela base da confiança: teste, documento, decisão registrada.",
+    "value": 0.9
+  },
+  "created_at": "2026-12-23T00:00:00Z",
+  "definition": {
+    "description": "Troque por uma regra real do seu sistema: o que nunca pode ser quebrado, dito de forma verificável. Conhecimento sem proveniência e confiança não deve ser apresentado como fato.",
+    "label": "Regra de exemplo",
+    "language": "pt-BR"
+  },
+  "id": "urn:srp:srp.example.org:knowledge:meu-repositorio/regra-exemplo",
+  "issuer": "urn:srp:srp.example.org:repository:meu-repositorio",
+  "schema": "urn:srp:srp.example.org:schema:knowledge-object@0.1.0",
+  "type": "business-rule",
+  "version": {
+    "created_at": "2026-12-23T00:00:00Z",
+    "id": "urn:srp:srp.example.org:knowledge:meu-repositorio/regra-exemplo@1",
+    "number": 1,
+    "status": "active"
+  }
+}

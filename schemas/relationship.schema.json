@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:relationship@0.1.0",
+  "title": "SRP Relationship",
+  "description": "Defines typed, directed and identifiable semantic relationships between SRP knowledge objects.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "subject",
+    "predicate",
+    "object"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "type": {
+      "const": "srp:Relationship"
+    },
+    "subject": {
+      "$ref": "#/$defs/knowledgeReference"
+    },
+    "predicate": {
+      "type": "string",
+      "format": "uri"
+    },
+    "object": {
+      "$ref": "#/$defs/knowledgeReference"
+    },
+    "inverse": {
+      "type": "string",
+      "format": "uri"
+    },
+    "direction": {
+      "type": "string",
+      "const": "directed"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "deprecated",
+        "retracted"
+      ],
+      "default": "active"
+    },
+    "version": {
+      "$ref": "urn:srp:srp.example.org:schema:version@0.1.0"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:srp:srp.example.org:schema:provenance@0.1.0"
+      }
+    },
+    "context": {
+      "$ref": "urn:srp:srp.example.org:schema:context@0.1.0"
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "value",
+        "basis",
+        "assessor",
+        "assessed_at"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "urn:srp:srp.example.org:schema:property@0.1.0"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "knowledgeReference": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

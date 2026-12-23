@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:monitored-deployment@0.1.0",
+  "title": "SRP Monitored Deployment",
+  "type": "object",
+  "required": [
+    "id",
+    "artifact_digest",
+    "environment_target",
+    "preconditions",
+    "approval",
+    "rollback_plan",
+    "health_criteria",
+    "state"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:monitored-deployment:[a-z0-9._/-]+$"
+    },
+    "artifact_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "environment_target": {
+      "type": "string"
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "approval": {
+      "type": "string"
+    },
+    "rollback_plan": {
+      "type": "object",
+      "required": [
+        "previous_artifact_digest",
+        "procedure",
+        "trigger_criteria",
+        "observation_window_seconds"
+      ],
+      "properties": {
+        "previous_artifact_digest": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "procedure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "trigger_criteria": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "observation_window_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "health_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "verification": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "state": {
+      "enum": [
+        "PLANNED",
+        "PRECONDITIONS_OK",
+        "APPROVED",
+        "DEPLOYING",
+        "VERIFYING",
+        "HEALTHY",
+        "CLOSED",
+        "ROLLING_BACK",
+        "ROLLED_BACK",
+        "FAILED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

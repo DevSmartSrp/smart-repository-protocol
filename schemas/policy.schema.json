@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:policy@0.1.0",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "rules"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:policy:[a-z0-9._/-]+$"
+    },
+    "type": {
+      "const": "policy"
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "effect",
+          "operation"
+        ],
+        "properties": {
+          "effect": {
+            "enum": [
+              "PERMIT",
+              "DENY",
+              "REQUIRE",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "operation": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "version": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

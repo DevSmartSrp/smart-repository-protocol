@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:agent-descriptor@0.1.0",
+  "type": "object",
+  "required": ["id", "role", "owner", "scope", "capabilities", "policies", "conformance"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:agent:[a-z0-9._/-]+$" },
+    "role": { "enum": ["repository", "orchestrator", "function", "approver", "auditor"] },
+    "function": { "type": "string" },
+    "owner": { "type": "string", "minLength": 1 },
+    "scope": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "policies": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_delegation_depth": { "type": "integer", "minimum": 0 },
+        "budget": { "type": "object" },
+        "deadline_seconds": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "conformance": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+    "status": { "enum": ["active", "suspended", "revoked"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,12 @@
+{
+  "compatibility": "compatible",
+  "consumers": [
+    "urn:srp:srp.example.org:repository:pos-app"
+  ],
+  "identity": "urn:srp:srp.example.org:contract:payment-api/authorize",
+  "operations": [
+    "authorize"
+  ],
+  "provider": "urn:srp:srp.example.org:component:payment-api/authorization",
+  "version": "1.0.0"
+}

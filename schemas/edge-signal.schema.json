@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:edge-signal@0.1.0",
+  "type": "object",
+  "required": [
+    "signal_id",
+    "area",
+    "kind",
+    "origin_ref",
+    "scope",
+    "occurred_at",
+    "state"
+  ],
+  "properties": {
+    "signal_id": {
+      "type": "string"
+    },
+    "area": {
+      "enum": [
+        "development",
+        "mcp-service",
+        "presentation",
+        "support",
+        "implementation",
+        "deploy",
+        "conformance",
+        "migration",
+        "operation",
+        "other-declared"
+      ]
+    },
+    "kind": {
+      "enum": [
+        "event",
+        "demand",
+        "incident",
+        "conformance-measure",
+        "cost",
+        "progress",
+        "customer-pain",
+        "heartbeat",
+        "discovery"
+      ]
+    },
+    "origin_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "unit_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "franchise_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repository_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_only": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "state": {
+      "enum": [
+        "RECEIVED",
+        "ATTRIBUTED",
+        "RECORDED",
+        "DUPLICATE",
+        "CONFLICTING",
+        "UNATTRIBUTED",
+        "STALE"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,13 @@
+{
+  "affects": [
+    "urn:srp:srp.example.org:contract:payment-api/authorize"
+  ],
+  "approval": "human-approved",
+  "compatibility": "compatible",
+  "consumers": [
+    "urn:srp:srp.example.org:repository:pos-app"
+  ],
+  "identity": "urn:srp:srp.example.org:system-change:payment-api/add-idempotency-key",
+  "rollback": "reverter release anterior",
+  "title": "Adicionar chave de idempotência"
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:design-exception@0.1.0",
+  "type": "object",
+  "required": ["id", "rule_id", "repository_id", "scope", "justification", "risk", "requested_by", "approved_by", "valid_from", "valid_until", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:design-exception:[a-z0-9._/-]+$" },
+    "rule_id": { "type": "string", "minLength": 1 },
+    "repository_id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:repository:[a-z0-9._/-]+$" },
+    "scope": { "type": "string", "minLength": 1 },
+    "justification": { "type": "string", "minLength": 1 },
+    "risk": { "type": "string", "minLength": 1 },
+    "alternative_considered": { "type": "string" },
+    "requested_by": { "type": "string", "minLength": 1 },
+    "approved_by": { "type": "string", "minLength": 1 },
+    "valid_from": { "type": "string", "format": "date-time" },
+    "valid_until": { "type": "string", "format": "date-time" },
+    "status": { "enum": ["requested", "approved", "active", "expired", "revoked", "rejected"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,45 @@
+# Changelog
+
+## 0.1.0 — rascunho fundacional (protocolo aberto)
+
+### 2026-12-23 — pacote público preparado
+
+- SRP passa a ser publicado como protocolo aberto e público, revertendo o
+  modelo fechado/proprietário anterior.
+- Escopo do repositório: **somente o protocolo** — especificação/
+  documentação, os 78 schemas normativos e o validador/CLI de referência
+  com um exemplo mínimo. Testes, fixtures, relatórios de prova, checklist
+  executável e código de implementação ficam fora.
+- Licenciamento final para a publicação: SRP open-source, de
+  Marcus Frossard Teixeira, com créditos de autoria exigidos —
+  especificação/documentação CC BY 4.0; schemas e validador Apache-2.0;
+  nome SRP e selo de conformidade reservados (ver `NOTICE` e
+  `TRADEMARK.md`).
+- SRP publicado como projeto independente, sem referência a empresa ou
+  produto de origem no material público; exemplos usam a autoridade provisória da especificação
+  (`srp.example.org`).
+- A especificação integral está neste repositório em `site/index.html`,
+  após a mesma auditoria de conteúdo público (ver `docs/README.md`).
+- Divergência de contagens 152 × 153 mantida sinalizada, sem harmonização.
+- Revisão final de apresentação: README abre com a ideia, exemplo concreto,
+  para quem é, o que se ganha e o orquestrador mãe/CEO operacional; guia com
+  pré-requisitos, resultados esperados, conferência de valores de exemplo,
+  mensagens de erro exatas e checklist; templates em JSON legível.
+- Guia de aplicação (`docs/como-aplicar.md`) e templates copiáveis
+  (`templates/.srp/`) para qualquer pessoa aplicar o protocolo num
+  repositório próprio; autoridade de exemplo unificada em
+  `srp.example.org` em especificação, schemas, manifesto, validador,
+  exemplo e templates, com hashes dos schemas regenerados.
+- Validador de referência passa a ler o manifesto normativo em YAML ou
+  JSON (exatamente um, mesma validação, Parte 0.7/D-09), conferir
+  identidade/contratos/descoberta/conhecimento/System Changes e o
+  contrato do agente declarado; exemplo `payment-api` convertido para
+  o formato normativo.
+
+### 2026-12-14 — base local/simulada provada
+
+- A base local/simulada do protocolo foi provada fora deste repositório;
+  evidência e relatórios não fazem parte do pacote público.
+- Operação real (agente/modelo e custo reais, orquestrador/interface
+  autenticados, nuvem, repositórios reais, operação continuada) permanece
+  não provada.

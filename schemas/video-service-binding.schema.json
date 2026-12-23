@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:video-service-binding@0.1.0",
+  "type": "object",
+  "required": [
+    "service_ref",
+    "repository_ref",
+    "capabilities",
+    "channels",
+    "state"
+  ],
+  "properties": {
+    "service_ref": {
+      "type": "string"
+    },
+    "repository_ref": {
+      "type": "string"
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "propose-topic",
+          "generate-script",
+          "generate-video",
+          "review",
+          "publish",
+          "measure-repercussion"
+        ]
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "channel_ref",
+          "account_ref"
+        ],
+        "properties": {
+          "channel_ref": {
+            "type": "string"
+          },
+          "account_ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "allowed_access_types": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "unit-client",
+          "franchise",
+          "admin",
+          "developer",
+          "function-bot"
+        ]
+      }
+    },
+    "cost_limit_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "DISCOVERED",
+        "INVENTORIED",
+        "CONVERTING",
+        "COEXISTING",
+        "CUTOVER",
+        "IN_SRP",
+        "BLOCKED",
+        "EXEMPTED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

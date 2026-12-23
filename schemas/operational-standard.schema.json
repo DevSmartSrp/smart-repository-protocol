@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:operational-standard@0.1.0",
+  "title": "Operational Standard — padrão do catálogo do CEO (seção 14)",
+  "type": "object",
+  "required": [
+    "id",
+    "family",
+    "rule",
+    "procedure",
+    "who_respects",
+    "who_inspects",
+    "inspection",
+    "evidence",
+    "violation",
+    "consequence",
+    "correction"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:operational-standard:[a-z0-9._/-]+$"
+    },
+    "family": {
+      "type": "string",
+      "enum": [
+        "entry-exit",
+        "ceo-decision",
+        "organization",
+        "validation",
+        "deploy",
+        "knowledge",
+        "security-access",
+        "continuous-operation"
+      ]
+    },
+    "rule": {
+      "type": "string",
+      "description": "o que deve ser respeitado"
+    },
+    "procedure": {
+      "type": "string",
+      "description": "como deve ser respeitado"
+    },
+    "who_respects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "who_inspects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "required": [
+        "mechanism"
+      ],
+      "properties": {
+        "mechanism": {
+          "type": "string",
+          "enum": [
+            "deterministic-validator",
+            "mcp",
+            "monitoring",
+            "audit",
+            "routine",
+            "human-approval",
+            "federation"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "violation": {
+      "type": "string"
+    },
+    "consequence": {
+      "type": "string",
+      "description": "consequência e bloqueio"
+    },
+    "correction": {
+      "type": "string",
+      "description": "caminho de correção ou exceção governada"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

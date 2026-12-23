@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:executor-task@0.1.0",
+  "type": "object",
+  "required": [
+    "task_id",
+    "demand_ref",
+    "repository_ref",
+    "partition_ref",
+    "lock_ref",
+    "environment_ref",
+    "image_digest",
+    "limits",
+    "state"
+  ],
+  "properties": {
+    "task_id": {
+      "type": "string"
+    },
+    "demand_ref": {
+      "type": "string"
+    },
+    "repository_ref": {
+      "type": "string"
+    },
+    "partition_ref": {
+      "type": "string"
+    },
+    "lock_ref": {
+      "type": "string"
+    },
+    "environment_ref": {
+      "type": "string"
+    },
+    "image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "cpu",
+        "memory",
+        "timeout_seconds",
+        "cost_ceiling"
+      ],
+      "properties": {
+        "cpu": {
+          "type": "string"
+        },
+        "memory": {
+          "type": "string"
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cost_ceiling": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "credential_scope": {
+      "const": "repository-partition-minimum"
+    },
+    "state": {
+      "enum": [
+        "QUEUED",
+        "PROVISIONING",
+        "RUNNING",
+        "DELIVERING",
+        "DOWN",
+        "FAILED",
+        "ORPHANED",
+        "KILLED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

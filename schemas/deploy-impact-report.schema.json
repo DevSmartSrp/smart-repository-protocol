@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:deploy-impact-report@0.1.0",
+  "title": "Deploy Impact Report — aceite, janela de monitoramento e mapa de impacto (seção 14.5.1)",
+  "type": "object",
+  "required": [
+    "id",
+    "deploy_ref",
+    "state",
+    "acceptance_criteria",
+    "monitoring_window",
+    "impact_map"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:deploy-impact-report:[a-z0-9._/-]+$"
+    },
+    "deploy_ref": {
+      "type": "string"
+    },
+    "artifact_digest": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "PLANNED",
+        "DEPLOYING",
+        "VERIFYING",
+        "MONITORING",
+        "ACCEPTED",
+        "ACCEPTED_WITH_RESERVATION",
+        "REJECTED",
+        "ROLLED_BACK"
+      ]
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "criterion",
+          "threshold",
+          "observed",
+          "passed"
+        ],
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "threshold": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "critical": {
+            "type": "boolean"
+          },
+          "evidence_ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "monitoring_window": {
+      "type": "object",
+      "required": [
+        "criticality",
+        "intensive",
+        "extended",
+        "extensions"
+      ],
+      "properties": {
+        "criticality": {
+          "type": "string"
+        },
+        "intensive": {
+          "type": "string"
+        },
+        "extended": {
+          "type": "string"
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "reason",
+              "extended_until"
+            ],
+            "properties": {
+              "reason": {
+                "type": "string"
+              },
+              "extended_until": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "closed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "impact_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "before",
+          "after",
+          "expected",
+          "observed"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "systems-components",
+              "contracts-consumers",
+              "data",
+              "design-interface",
+              "costs-users"
+            ]
+          },
+          "before": {
+            "type": "string"
+          },
+          "after": {
+            "type": "string"
+          },
+          "expected": {
+            "type": "string"
+          },
+          "observed": {
+            "type": "string"
+          },
+          "divergence_ref": {
+            "type": "string",
+            "description": "incidente/System Change de correção, se divergiu"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "properties": {
+        "trigger": {
+          "type": "string"
+        },
+        "decision_ref": {
+          "type": "string"
+        },
+        "verified_with_same_criteria": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "accepted_by": {
+      "type": "string",
+      "const": "orchestrator-by-evidence"
+    }
+  },
+  "additionalProperties": false
+}

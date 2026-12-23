@@ -1,0 +1,46 @@
+# Manifesto SRP — copie para .srp/manifest.yaml do seu repositório e troque
+# os valores de exemplo. Exatamente um manifesto: manifest.yaml OU
+# manifest.json, nunca os dois (especificação, Parte 0.7, decisão D-09).
+# A autoridade srp.example.org é a autoridade provisória dos exemplos do
+# protocolo: troque pela sua autoridade (seu domínio, em minúsculas) em
+# todos os registros, mantendo o formato urn:srp:{authority}:{type}:{local-id}.
+srp:
+  specification_version: "0.1.0"
+repository:
+  id: "urn:srp:srp.example.org:repository:meu-repositorio"
+  name: "meu-repositorio"
+  description: "Descreva em uma frase o que este repositório faz."
+  source:
+    type: "git"
+    default_branch: "main"
+capabilities:
+  knowledge: true
+  semantic_identity: true
+  contracts: true
+  evidence: true
+  governance: true
+commands:
+  # Comandos exatos do seu repositório. Declarar não autoriza executar.
+  # run/lint podem ser null explícito quando não se aplicam; nunca omita.
+  build: "npm run build"
+  run: "npm start"
+  test: "npm test"
+  lint: "npm run lint"
+paths:
+  identity: ".srp/identity"
+  knowledge: ".srp/knowledge"
+  contracts: ".srp/contracts"
+  changes: ".srp/changes"
+dependencies:
+  # Repositórios dos quais você depende, por identidade canônica.
+  # Citar não é declarar: consumidor/contrato citado precisa estar
+  # declarado aqui ou em registro próprio.
+  - id: "urn:srp:srp.example.org:repository:outro-repositorio"
+    contracts:
+      - "urn:srp:srp.example.org:contract:outro-repositorio/api-publica"
+policies:
+  reconciliation: "hybrid"
+  evidence_required: true
+agent:
+  ownership_mode: "repository-scoped"
+  contract: ".srp/agent-contract.yaml"

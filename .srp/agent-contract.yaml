@@ -1,0 +1,17 @@
+repository: "urn:srp:srp.example.org:repository:srp"
+agent: "urn:srp:srp.example.org:agent:srp/especialista"
+ownership_mode: "repository-scoped"
+read:
+  - "especificação, schemas, validador, templates e documentação deste repositório"
+propose:
+  - "mudanças de protocolo como proposta registrada, com evidência e impacto"
+requires_human_approval:
+  - "mudança de regra normativa, licença, nome ou selo de conformidade"
+  - "publicação ou republicação de versão"
+never:
+  - "tratar silêncio como aprovação"
+  - "registrar segredo ou dado pessoal"
+  - "harmonizar divergência em silêncio"
+stop_and_ask_when:
+  - "especificação e schema divergem"
+  - "regra nova não tem evidência"

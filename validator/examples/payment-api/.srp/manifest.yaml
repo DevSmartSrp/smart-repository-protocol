@@ -1,0 +1,36 @@
+# Exemplo mínimo sintético no formato normativo da Parte 0.7.
+srp:
+  specification_version: "0.1.0"
+repository:
+  id: "urn:srp:srp.example.org:repository:payment-api"
+  name: "payment-api"
+  description: "Exemplo sintético de API de pagamentos para demonstrar o validador."
+  source:
+    type: "git"
+    default_branch: "main"
+capabilities:
+  knowledge: true
+  semantic_identity: true
+  contracts: true
+  evidence: true
+  governance: true
+commands:
+  build: "npm run build"
+  run: "npm start"
+  test: "npm test"
+  lint: "npm run lint"
+paths:
+  identity: ".srp/identity"
+  knowledge: ".srp/knowledge"
+  contracts: ".srp/contracts"
+  changes: ".srp/changes"
+dependencies:
+  - id: "urn:srp:srp.example.org:repository:pos-app"
+    contracts:
+      - "urn:srp:srp.example.org:contract:payment-api/authorize"
+policies:
+  reconciliation: "hybrid"
+  evidence_required: true
+agent:
+  ownership_mode: "repository-scoped"
+  contract: ".srp/agent-contract.yaml"

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:incident-record@0.1.0",
+  "type": "object",
+  "required": ["id", "severity", "detected_at", "owner", "state"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:incident:[a-z0-9._/-]+$" },
+    "severity": { "enum": ["low", "medium", "high", "critical"] },
+    "detected_at": { "type": "string", "format": "date-time" },
+    "owner": { "type": "string", "minLength": 1 },
+    "affected": { "type": "array", "items": { "type": "string" } },
+    "containment": { "type": "string" },
+    "cause": { "type": ["string", "null"] },
+    "knowledge_published": { "type": "array", "items": { "type": "string" } },
+    "state": { "enum": ["DETECTED", "CONTAINED", "ERADICATED",
+                        "RECOVERED", "REVIEWED", "CLOSED"] }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:source-inventory@0.1.0",
+  "title": "Source Inventory — inventário de origem da migração de entrada",
+  "type": "object",
+  "required": [
+    "id",
+    "source",
+    "discovered_at",
+    "items",
+    "unknowns"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:source-inventory:[a-z0-9._/-]+$"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "code-editor",
+            "editor-agent",
+            "agent-platform",
+            "cloud-platform",
+            "bare-repositories",
+            "other"
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "discovered_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item_id",
+          "kind",
+          "classification",
+          "provenance"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "repository",
+              "environment",
+              "agent-rules",
+              "design-system",
+              "prototype",
+              "commands",
+              "automation",
+              "credential-reference",
+              "ci-cd",
+              "cloud-infra",
+              "identity",
+              "observability",
+              "communication",
+              "tasks-documents",
+              "other"
+            ]
+          },
+          "classification": {
+            "type": "string",
+            "enum": [
+              "migrate-as-is",
+              "convert",
+              "discard-recorded",
+              "needs-decision"
+            ]
+          },
+          "provenance": {
+            "type": "object",
+            "required": [
+              "origin_ref"
+            ],
+            "properties": {
+              "origin_ref": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "secret_value": {
+            "type": "null",
+            "description": "MUST ser null/ausente: segredo só por referência, nunca em claro"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "what",
+          "reason"
+        ],
+        "properties": {
+          "what": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

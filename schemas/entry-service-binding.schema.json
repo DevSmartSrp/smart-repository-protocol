@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:entry-service-binding@0.1.0",
+  "type": "object",
+  "required": [
+    "binding_id",
+    "service_state",
+    "orchestrator_role",
+    "access_types_served",
+    "matrix_ref",
+    "migration_state"
+  ],
+  "properties": {
+    "binding_id": {
+      "type": "string"
+    },
+    "service_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "service_state": {
+      "enum": [
+        "under-construction-without-srp",
+        "migrating",
+        "in-srp"
+      ]
+    },
+    "orchestrator_role": {
+      "const": "motor-under-ceo"
+    },
+    "access_types_served": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "public-no-login",
+          "unit-client",
+          "franchise",
+          "admin",
+          "developer"
+        ]
+      },
+      "minItems": 1
+    },
+    "matrix_ref": {
+      "type": "string"
+    },
+    "migration_state": {
+      "enum": [
+        "DISCOVERED",
+        "INVENTORIED",
+        "CONVERTING",
+        "COEXISTING",
+        "CUTOVER",
+        "IN_SRP",
+        "BLOCKED",
+        "ROLLED_BACK"
+      ]
+    },
+    "construction_continues": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": false
+}

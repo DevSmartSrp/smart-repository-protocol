@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:model-usage-cost-record@0.1.0",
+  "type": "object",
+  "required": [
+    "record_id",
+    "demand_ref",
+    "routing_decision_ref",
+    "area",
+    "provider",
+    "model",
+    "input_tokens",
+    "cached_input_tokens",
+    "output_tokens",
+    "actual_cost_usd",
+    "latency_ms",
+    "outcome",
+    "recorded_at"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string"
+    },
+    "demand_ref": {
+      "type": "string"
+    },
+    "routing_decision_ref": {
+      "type": "string"
+    },
+    "area": {
+      "type": "string"
+    },
+    "client_scope_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "franchise_scope_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "repository_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "cached_input_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "output_tokens": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "actual_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "latency_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "outcome": {
+      "enum": [
+        "accepted",
+        "rejected",
+        "failed",
+        "fallback",
+        "escalated"
+      ]
+    },
+    "fallback_from": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

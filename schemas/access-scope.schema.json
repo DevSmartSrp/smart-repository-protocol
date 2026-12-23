@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:access-scope@0.1.0",
+  "type": "object",
+  "required": [
+    "access_type",
+    "scope",
+    "state"
+  ],
+  "properties": {
+    "access_type": {
+      "enum": [
+        "public-no-login",
+        "unit-client",
+        "franchise",
+        "admin",
+        "developer"
+      ]
+    },
+    "identity_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "unit_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "franchise_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "repository_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "public_only": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "rate_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cost_ceiling": {
+          "type": "number",
+          "minimum": 0
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "granted_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "REQUESTED",
+        "APPROVED",
+        "ACTIVE",
+        "SUSPENDED",
+        "REVOKED",
+        "EXPIRED",
+        "REJECTED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

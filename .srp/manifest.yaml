@@ -1,0 +1,35 @@
+# Manifesto SRP deste próprio repositório (perfil de repositório, v0.1.0).
+# Copyright 2026 Marcus Frossard Teixeira. SRP open-source com créditos de
+# autoria exigidos: documentação CC BY 4.0; schemas e validador Apache-2.0
+# (ver NOTICE na raiz).
+# Identidade canônica: urn:srp:{authority}:{type}:{local-id}
+srp:
+  specification_version: "0.1.0"
+repository:
+  id: "urn:srp:srp.example.org:repository:srp"
+  name: "srp"
+  description: >-
+    SRP — Smart Repository Protocol: protocolo aberto para todo repositório
+    ser também uma unidade estruturada de conhecimento para agentes de IA.
+    Somente o protocolo: especificação, schemas normativos e validador de
+    referência da v0.1.0.
+  source:
+    type: "git"
+    default_branch: "main"
+capabilities:
+  knowledge: true
+  semantic_identity: true
+  contracts: true
+  evidence: true
+  governance: true
+commands:
+  build: "cd validator && npm run build"
+  run: null
+  test: "cd validator && npm run validate:example"
+  lint: null
+policies:
+  reconciliation: "hybrid"
+  evidence_required: true
+agent:
+  ownership_mode: "repository-scoped"
+  contract: ".srp/agent-contract.yaml"

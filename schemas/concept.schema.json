@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:concept@0.1.0",
+  "title": "SRP Concept",
+  "description": "Defines abstract semantic concepts in the SRP Knowledge Model.",
+  "allOf": [
+    {
+      "$ref": "urn:srp:srp.example.org:schema:knowledge-object@0.1.0"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "srp:Concept"
+        },
+        "concept": {
+          "type": "object",
+          "properties": {
+            "preferred_label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alternative_labels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "uniqueItems": true
+            },
+            "broader_concepts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "uniqueItems": true
+            },
+            "related_concepts": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uri"
+              },
+              "uniqueItems": true
+            },
+            "vocabulary": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "concept"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:cutover-record@0.1.0",
+  "title": "Cutover Record — marco de corte de um repositório para a entrada única",
+  "type": "object",
+  "required": [
+    "id",
+    "repository",
+    "plan_ref",
+    "validation_evidence",
+    "conformance_at_cutover",
+    "credentials",
+    "approval"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:cutover-record:[a-z0-9._/-]+$"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "plan_ref": {
+      "type": "string"
+    },
+    "validation_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "conformance_at_cutover": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "remaining_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "scope",
+          "expires_at"
+        ],
+        "properties": {
+          "scope": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "credentials": {
+      "type": "object",
+      "required": [
+        "reissued_in_vault",
+        "origin_revoked"
+      ],
+      "properties": {
+        "reissued_in_vault": {
+          "type": "boolean"
+        },
+        "origin_revoked": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "approval": {
+      "type": "object",
+      "required": [
+        "approver",
+        "digest",
+        "approved_at"
+      ],
+      "properties": {
+        "approver": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

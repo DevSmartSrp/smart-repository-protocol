@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:role-contract@0.1.0",
+  "title": "SRP Role Contract",
+  "type": "object",
+  "required": [
+    "id",
+    "role",
+    "version",
+    "inputs",
+    "outputs",
+    "allowed_acts",
+    "limits",
+    "states",
+    "validations",
+    "evidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:role-contract:[a-z0-9._/-]+$"
+    },
+    "role": {
+      "enum": [
+        "orchestrator",
+        "executor",
+        "specialist",
+        "function-bot",
+        "deploy-monitor"
+      ]
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "allowed_acts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "forbidden_acts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limits": {
+      "type": "object",
+      "required": [
+        "scope",
+        "deadline_seconds",
+        "budget"
+      ],
+      "properties": {
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "deadline_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "budget": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_delegation_depth": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "validations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "conformance_tests": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^UNI-[0-9]{3}$"
+      }
+    }
+  },
+  "additionalProperties": false
+}

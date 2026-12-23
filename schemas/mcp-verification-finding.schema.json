@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:mcp-verification-finding@0.1.0",
+  "type": "object",
+  "required": [
+    "finding_id",
+    "run_ref",
+    "target_ref",
+    "dimension",
+    "severity",
+    "expected",
+    "observed",
+    "state"
+  ],
+  "properties": {
+    "finding_id": {
+      "type": "string"
+    },
+    "run_ref": {
+      "type": "string"
+    },
+    "target_ref": {
+      "type": "string"
+    },
+    "dimension": {
+      "enum": [
+        "health",
+        "conformance",
+        "design",
+        "state",
+        "contracts-evidence"
+      ]
+    },
+    "severity": {
+      "enum": [
+        "info",
+        "minor",
+        "major",
+        "blocking"
+      ]
+    },
+    "expected": {
+      "type": "string"
+    },
+    "observed": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "action_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "OPEN",
+        "ACKNOWLEDGED",
+        "IN_TREATMENT",
+        "RESOLVED",
+        "REOPENED",
+        "ACCEPTED_RISK"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

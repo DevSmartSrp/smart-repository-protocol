@@ -1,0 +1,14 @@
+{
+  "affects": [
+    "urn:srp:srp.example.org:contract:meu-repositorio/api-publica"
+  ],
+  "approval": "human-approved",
+  "compatibility": "compatible",
+  "consumers": [
+    "urn:srp:srp.example.org:repository:outro-repositorio"
+  ],
+  "description": "Declare a intenção: por que a mudança existe. Sem intenção e sem afetados declarados, é só um commit, não uma System Change.",
+  "identity": "urn:srp:srp.example.org:system-change:meu-repositorio/mudanca-exemplo",
+  "rollback": "Descreva como voltar atrás se a mudança falhar.",
+  "title": "Troque pelo título da mudança"
+}

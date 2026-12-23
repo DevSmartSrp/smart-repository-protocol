@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:channel-binding@0.1.0",
+  "type": "object",
+  "required": ["id", "channel", "agent", "identity_mapping", "verified"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:channel-binding:[a-z0-9._/-]+$" },
+    "channel": { "enum": ["slack", "teams", "email", "whatsapp", "panel", "api", "webhook"] },
+    "agent": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:agent:[a-z0-9._/-]+$" },
+    "identity_mapping": { "type": "object" },
+    "verified": { "type": "boolean" },
+    "approval_allowed": { "type": "boolean", "default": false },
+    "status": { "enum": ["active", "suspended", "revoked"] }
+  },
+  "additionalProperties": false
+}

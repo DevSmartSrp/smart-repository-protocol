@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:execution-topology@0.1.0",
+  "type": "object",
+  "required": [
+    "topology_id",
+    "version",
+    "orchestrator_service",
+    "executor_tasks",
+    "model_gateway",
+    "queue_ref",
+    "state_ref",
+    "declared_at"
+  ],
+  "properties": {
+    "topology_id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "orchestrator_service": {
+      "$ref": "urn:srp:srp.example.org:schema:orchestrator-service@0.1.0"
+    },
+    "executor_tasks": {
+      "type": "object",
+      "required": [
+        "launch",
+        "image_source",
+        "max_parallel",
+        "orphan_policy"
+      ],
+      "properties": {
+        "launch": {
+          "const": "on-demand"
+        },
+        "image_source": {
+          "const": "registry-by-digest"
+        },
+        "max_parallel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "orphan_policy": {
+          "const": "incident-and-terminate"
+        }
+      },
+      "additionalProperties": false
+    },
+    "model_gateway": {
+      "type": "object",
+      "required": [
+        "mode",
+        "provider_dependence"
+      ],
+      "properties": {
+        "mode": {
+          "const": "external-replaceable"
+        },
+        "provider_dependence": {
+          "const": "none-direct"
+        }
+      },
+      "additionalProperties": false
+    },
+    "queue_ref": {
+      "type": "string"
+    },
+    "state_ref": {
+      "type": "string"
+    },
+    "declared_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

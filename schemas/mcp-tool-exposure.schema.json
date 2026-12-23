@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:mcp-tool-exposure@0.1.0",
+  "type": "object",
+  "required": [
+    "tool_ref",
+    "owner_ref",
+    "version",
+    "family",
+    "effect",
+    "allowed_access_types",
+    "audit",
+    "state"
+  ],
+  "properties": {
+    "tool_ref": {
+      "type": "string"
+    },
+    "owner_ref": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "family": {
+      "enum": [
+        "knowledge-read",
+        "design",
+        "coordination",
+        "propose",
+        "execute",
+        "management-read"
+      ]
+    },
+    "effect": {
+      "enum": [
+        "read-only",
+        "propose",
+        "write",
+        "external-effect"
+      ]
+    },
+    "allowed_access_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "enum": [
+          "public-no-login",
+          "unit-client",
+          "franchise",
+          "admin",
+          "developer",
+          "executor",
+          "function-bot"
+        ]
+      }
+    },
+    "approval_required": {
+      "type": "boolean"
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "max_calls_per_minute": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "log_calls",
+        "log_denied"
+      ],
+      "properties": {
+        "log_calls": {
+          "const": true
+        },
+        "log_denied": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "enum": [
+        "PROPOSED",
+        "APPROVED",
+        "PUBLISHED",
+        "DEPRECATED",
+        "RETIRED",
+        "REVOKED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

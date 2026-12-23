@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:model-routing-decision@0.1.0",
+  "type": "object",
+  "required": [
+    "decision_id",
+    "demand_ref",
+    "task_type",
+    "difficulty",
+    "difficulty_elements",
+    "data_classification",
+    "budget",
+    "selected",
+    "estimated_cost_usd",
+    "alternatives_discarded",
+    "state",
+    "decided_at"
+  ],
+  "properties": {
+    "decision_id": {
+      "type": "string"
+    },
+    "demand_ref": {
+      "type": "string"
+    },
+    "task_type": {
+      "type": "string"
+    },
+    "difficulty": {
+      "enum": [
+        "simple",
+        "routine",
+        "complex",
+        "critical"
+      ]
+    },
+    "difficulty_elements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "element",
+          "level",
+          "evidence_ref"
+        ],
+        "properties": {
+          "element": {
+            "enum": [
+              "impact-consumers",
+              "contracts-compatibility",
+              "system-environment-criticality",
+              "conformance-violations",
+              "design-system",
+              "data-privacy",
+              "reversibility-rollback",
+              "approvals",
+              "knowledge-size-freshness",
+              "pain-incident-history",
+              "error-cost",
+              "context-size",
+              "modality",
+              "deadline"
+            ]
+          },
+          "level": {
+            "enum": [
+              "simple",
+              "routine",
+              "complex",
+              "critical"
+            ]
+          },
+          "evidence_ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "data_classification": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "object",
+      "required": [
+        "max_cost_usd",
+        "max_input_tokens",
+        "max_output_tokens"
+      ],
+      "properties": {
+        "max_cost_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_input_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_output_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deadline": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "selected": {
+      "type": "object",
+      "required": [
+        "provider",
+        "model",
+        "tier",
+        "catalog_entry_ref",
+        "key_registration_ref"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "tier": {
+          "enum": [
+            "simple",
+            "intermediate",
+            "specialized",
+            "top-critical"
+          ]
+        },
+        "catalog_entry_ref": {
+          "type": "string"
+        },
+        "key_registration_ref": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "estimated_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "alternatives_discarded": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "reason"
+        ],
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "admin_override_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contestation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "state": {
+      "enum": [
+        "CLASSIFIED",
+        "PLANNED",
+        "RESERVED",
+        "RUNNING",
+        "COMPLETED",
+        "FALLBACK",
+        "ESCALATED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

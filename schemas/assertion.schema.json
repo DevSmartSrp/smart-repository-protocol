@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:assertion@0.1.0",
+  "title": "SRP Assertion",
+  "description": "Defines structured, identifiable and versioned assertions within the SRP Knowledge Model.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "schema",
+    "created_at",
+    "issuer",
+    "version",
+    "subject",
+    "predicate",
+    "object",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "type": {
+      "const": "srp:Assertion"
+    },
+    "schema": {
+      "type": "string",
+      "format": "uri"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issuer": {
+      "type": "string",
+      "format": "uri"
+    },
+    "version": {
+      "$ref": "urn:srp:srp.example.org:schema:version@0.1.0"
+    },
+    "subject": {
+      "$ref": "#/$defs/knowledgeReference"
+    },
+    "predicate": {
+      "type": "string",
+      "format": "uri"
+    },
+    "object": {
+      "$ref": "#/$defs/assertionValue"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "proposed",
+        "accepted",
+        "rejected",
+        "uncertain",
+        "disputed",
+        "retracted"
+      ]
+    },
+    "context": {
+      "$ref": "urn:srp:srp.example.org:schema:context@0.1.0"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "urn:srp:srp.example.org:schema:provenance@0.1.0"
+      }
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "value",
+        "basis",
+        "assessor",
+        "assessed_at"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "valid_from": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/evidenceReference"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "knowledgeReference": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "assertionValue": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "entity"
+            },
+            "id": {
+              "type": "string",
+              "format": "uri"
+            },
+            "version": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "const": "concept"
+            },
+            "id": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "value"
+          ],
+          "properties": {
+            "type": {
+              "const": "literal"
+            },
+            "value": {}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "evidenceReference": {
+      "type": "object",
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

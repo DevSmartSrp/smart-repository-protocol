@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:event@0.1.0",
+  "title": "SRP Event",
+  "type": "object",
+  "required": ["id", "type", "schema_version", "occurredAt", "producer", "payload", "correlationId", "causationId"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:event:[a-z0-9._/-]+$"},
+    "type": {"type": "string", "minLength": 1},
+    "schema_version": {"type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"},
+    "occurredAt": {"type": "string", "format": "date-time"},
+    "publishedAt": {"type": "string", "format": "date-time"},
+    "producer": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:(repository|component|agent|knowledge|assertion|relationship|resource|capability|contract|policy|event|event-type|workflow|federation|specification|profile|schema|test-suite|vocabulary|extension|transport|predicate|context|entity|concept|property|system|authority|grant|credential|trust|revocation|provenance|workspace|channel-binding|deployment|decision|incident|environment|design-token|design-component|design-rule|design-exception|design-conformance-report|operational-standard|ceo-decision-record|deploy-impact-report|role-contract|management-plan|monitored-deployment|migration-parameters|source-requirements|source-inventory|migration-plan|cutover-record):[a-z0-9._/-]+$"},
+    "subject": {"type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:(repository|component|agent|knowledge|assertion|relationship|resource|capability|contract|policy|event|event-type|workflow|federation|specification|profile|schema|test-suite|vocabulary|extension|transport|predicate|context|entity|concept|property|system|authority|grant|credential|trust|revocation|provenance|workspace|channel-binding|deployment|decision|incident|environment|design-token|design-component|design-rule|design-exception|design-conformance-report|operational-standard|ceo-decision-record|deploy-impact-report|role-contract|management-plan|monitored-deployment|migration-parameters|source-requirements|source-inventory|migration-plan|cutover-record):[a-z0-9._/-]+$"},
+    "correlationId": {"type": "string", "minLength": 1},
+    "causationId": {"type": ["string", "null"], "minLength": 1},
+    "payload": {"type": "object"}
+  },
+  "additionalProperties": false
+}

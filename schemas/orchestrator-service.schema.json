@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:orchestrator-service@0.1.0",
+  "type": "object",
+  "required": [
+    "service_id",
+    "image_digest",
+    "min_healthy_replicas",
+    "state_location",
+    "health_criteria",
+    "deploy_policy"
+  ],
+  "properties": {
+    "service_id": {
+      "type": "string"
+    },
+    "image_digest": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "min_healthy_replicas": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "state_location": {
+      "const": "outside-container"
+    },
+    "health_criteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "deploy_policy": {
+      "type": "object",
+      "required": [
+        "governed",
+        "human_approval_production",
+        "rollback_digest_retained"
+      ],
+      "properties": {
+        "governed": {
+          "const": true
+        },
+        "human_approval_production": {
+          "const": true
+        },
+        "rollback_digest_retained": {
+          "const": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

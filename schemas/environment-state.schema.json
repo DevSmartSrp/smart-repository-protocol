@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:environment-state@0.1.0",
+  "title": "SRP Environment State",
+  "type": "object",
+  "required": [
+    "environment",
+    "repository",
+    "state",
+    "demand",
+    "services",
+    "cost",
+    "updated_at"
+  ],
+  "properties": {
+    "environment": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "string"
+    },
+    "state": {
+      "enum": [
+        "DECLARED",
+        "PROVISIONING",
+        "READY",
+        "BUSY",
+        "DRAINING",
+        "DOWN",
+        "FAILED",
+        "ORPHANED"
+      ]
+    },
+    "demand": {
+      "type": "string"
+    },
+    "services": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "replicas"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "replicas": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "locks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "cost": {
+      "type": "number",
+      "minimum": 0
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:repository-conformance-report@0.1.0",
+  "title": "SRP Repository Conformance Report",
+  "type": "object",
+  "required": [
+    "repository",
+    "in_protocol",
+    "conformance_percent",
+    "dimensions",
+    "violations",
+    "trend",
+    "measured_at"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string"
+    },
+    "in_protocol": {
+      "type": "boolean"
+    },
+    "conformance_percent": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "dimension",
+          "percent",
+          "rule_version",
+          "evidence"
+        ],
+        "properties": {
+          "dimension": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "rule_version": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "violations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "category",
+          "severity",
+          "item",
+          "missing"
+        ],
+        "properties": {
+          "category": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "item": {
+            "type": "string"
+          },
+          "missing": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adequation_plan": {
+      "type": "string"
+    },
+    "trend": {
+      "enum": [
+        "improving",
+        "stable",
+        "worsening"
+      ]
+    },
+    "measured_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}

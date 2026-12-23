@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:migration-plan@0.1.0",
+  "title": "Migration Plan — plano de migração incremental por repositório e camada",
+  "type": "object",
+  "required": [
+    "id",
+    "inventory_ref",
+    "repositories",
+    "coexistence",
+    "reversibility"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:migration-plan:[a-z0-9._/-]+$"
+    },
+    "inventory_ref": {
+      "type": "string"
+    },
+    "parameters_ref": {
+      "type": "string"
+    },
+    "quality_thresholds": {
+      "type": "object",
+      "properties": {
+        "inventory_classified_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_open_critical": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coexistence_max_days": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "repositories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "repository",
+          "state",
+          "layers",
+          "initial_conformance_ref"
+        ],
+        "properties": {
+          "repository": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DISCOVERED",
+              "INVENTORIED",
+              "CLASSIFIED",
+              "PLANNED",
+              "CONVERTING",
+              "COEXISTING",
+              "VALIDATING",
+              "CUTOVER_READY",
+              "CUTOVER",
+              "IN_SRP",
+              "BLOCKED",
+              "ROLLED_BACK",
+              "EXEMPTED"
+            ]
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "environment",
+                "knowledge",
+                "design",
+                "commands",
+                "conformance"
+              ]
+            }
+          },
+          "initial_conformance_ref": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coexistence": {
+      "type": "object",
+      "required": [
+        "allowed",
+        "exceptions"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "boolean"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "scope",
+              "expires_at"
+            ],
+            "properties": {
+              "scope": {
+                "type": "string"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "reversibility": {
+      "type": "object",
+      "required": [
+        "export_format",
+        "rollback_declared"
+      ],
+      "properties": {
+        "export_format": {
+          "type": "string"
+        },
+        "rollback_declared": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

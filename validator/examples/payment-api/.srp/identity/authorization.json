@@ -1,0 +1,5 @@
+{
+  "description": "Componente sintético que autoriza pagamentos com chave de idempotência.",
+  "identity": "urn:srp:srp.example.org:component:payment-api/authorization",
+  "name": "Authorization"
+}

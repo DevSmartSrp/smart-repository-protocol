@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:area-state@0.1.0",
+  "type": "object",
+  "required": [
+    "area_ref",
+    "owner_ref",
+    "measured_at",
+    "freshness_seconds",
+    "pending",
+    "next_steps",
+    "state"
+  ],
+  "properties": {
+    "area_ref": {
+      "type": "string"
+    },
+    "owner_ref": {
+      "type": "string"
+    },
+    "measured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "freshness_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "conformance": {
+      "type": "object",
+      "properties": {
+        "percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "numerator": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "denominator": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rule_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "pending": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item_ref",
+          "owner_ref",
+          "done_criteria"
+        ],
+        "properties": {
+          "item_ref": {
+            "type": "string"
+          },
+          "owner_ref": {
+            "type": "string"
+          },
+          "done_criteria": {
+            "type": "string"
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "next_steps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "active_incidents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "recurring_pains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "unknowns": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "state": {
+      "enum": [
+        "DISCOVERED",
+        "INVENTORIED",
+        "DECLARED",
+        "MEASURED",
+        "STALE"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

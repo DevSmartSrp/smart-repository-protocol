@@ -1,0 +1,19 @@
+{
+  "category": "BUSINESS",
+  "confidence": {
+    "assessed_at": "2026-12-14",
+    "assessor": "validator",
+    "basis": "teste automatizado",
+    "value": 0.9
+  },
+  "identity": "urn:srp:srp.example.org:knowledge:payment-api/authorization-rule",
+  "provenance": {
+    "author": "example-engineering",
+    "source": "examples/payment-api/src/authorize.ts"
+  },
+  "references": [
+    "urn:srp:srp.example.org:component:payment-api/authorization"
+  ],
+  "statement": "Toda autorização carrega chave de idempotência.",
+  "title": "Autorização exige idempotência"
+}

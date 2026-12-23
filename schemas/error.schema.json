@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:error@0.1.0",
+  "type": "object",
+  "required": ["code", "message", "retryable"],
+  "properties": {
+    "code": {"type": "string", "pattern": "^SRP-[A-Z]+-[0-9]{3}$"},
+    "message": {"type": "string", "minLength": 1},
+    "retryable": {"type": "boolean"},
+    "correlation_id": {"type": "string"},
+    "details": {"type": "object"}
+  },
+  "additionalProperties": false
+}

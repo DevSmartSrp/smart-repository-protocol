@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:provenance@0.1.0",
+  "title": "SRP Provenance",
+  "description": "Defines the origin, authorship, derivation, transformation and verification metadata of SRP knowledge objects.",
+  "type": "object",
+  "required": [
+    "id",
+    "origin_type",
+    "created_at",
+    "agent"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri"
+    },
+    "origin_type": {
+      "type": "string",
+      "enum": [
+        "human",
+        "agent",
+        "system",
+        "external_source",
+        "derived",
+        "imported",
+        "inferred"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agent": {
+      "type": "string",
+      "format": "uri",
+      "description": "Identifier of the human, agent or system responsible for producing the knowledge."
+    },
+    "source": {
+      "$ref": "#/$defs/sourceReference"
+    },
+    "derived_from": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/knowledgeReference"
+      },
+      "uniqueItems": true
+    },
+    "transformation": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "software": {
+          "type": "string"
+        },
+        "software_version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "verification": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "unverified",
+            "verified",
+            "partially_verified",
+            "failed",
+            "disputed"
+          ]
+        },
+        "verified_by": {
+          "type": "string",
+          "format": "uri"
+        },
+        "verified_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "method": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sourceReference"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "activity": {
+      "type": "string",
+      "format": "uri"
+    },
+    "previous_provenance": {
+      "type": "string",
+      "format": "uri"
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "sourceReference": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "document",
+            "database",
+            "api",
+            "webpage",
+            "repository",
+            "knowledge_object",
+            "human_input",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "content_digest": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "value"
+          ],
+          "properties": {
+            "algorithm": {
+              "type": "string"
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "knowledgeReference": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uri"
+        },
+        "version": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

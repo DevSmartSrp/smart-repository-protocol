@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:model-benchmark-result@0.1.0",
+  "type": "object",
+  "required": [
+    "result_id",
+    "catalog_entry_ref",
+    "suite",
+    "task_types",
+    "sample_size",
+    "quality_score",
+    "validation_pass_rate",
+    "median_latency_ms",
+    "median_cost_usd",
+    "critical_failures",
+    "verdict",
+    "evaluated_at",
+    "evidence_refs"
+  ],
+  "properties": {
+    "result_id": {
+      "type": "string"
+    },
+    "catalog_entry_ref": {
+      "type": "string"
+    },
+    "suite": {
+      "type": "string"
+    },
+    "task_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "sample_size": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "validation_pass_rate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "median_latency_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "median_cost_usd": {
+      "type": "number",
+      "minimum": 0
+    },
+    "critical_failures": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verdict": {
+      "enum": [
+        "approved",
+        "restricted",
+        "rejected"
+      ]
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

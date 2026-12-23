@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:content-data-source@0.1.0",
+  "type": "object",
+  "required": [
+    "source_ref",
+    "kind",
+    "purpose",
+    "rights",
+    "privacy",
+    "state"
+  ],
+  "properties": {
+    "source_ref": {
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "srp-knowledge",
+        "operational-data",
+        "external-public",
+        "licensed",
+        "customer-content"
+      ]
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "rights": {
+      "type": "object",
+      "required": [
+        "verified",
+        "license_ref"
+      ],
+      "properties": {
+        "verified": {
+          "type": "boolean"
+        },
+        "license_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution_required": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "privacy": {
+      "type": "object",
+      "required": [
+        "data_class"
+      ],
+      "properties": {
+        "data_class": {
+          "type": "string"
+        },
+        "scope_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "freshness_seconds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "state": {
+      "enum": [
+        "DISCOVERED",
+        "DECLARED",
+        "RIGHTS_VERIFIED",
+        "ACTIVE",
+        "SUSPENDED",
+        "RETIRED",
+        "REJECTED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

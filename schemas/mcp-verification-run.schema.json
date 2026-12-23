@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:mcp-verification-run@0.1.0",
+  "type": "object",
+  "required": [
+    "run_id",
+    "target_ref",
+    "trigger",
+    "requested_by",
+    "started_at",
+    "state"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string"
+    },
+    "target_ref": {
+      "type": "string"
+    },
+    "trigger": {
+      "enum": [
+        "on-demand",
+        "scheduled",
+        "deploy-observation",
+        "system-change",
+        "incident",
+        "silence-investigation"
+      ]
+    },
+    "requested_by": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "finished_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "result": {
+      "enum": [
+        "OK",
+        "DEGRADED",
+        "DIVERGENT",
+        "UNREACHABLE",
+        "UNKNOWN",
+        null
+      ]
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "finding_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "state": {
+      "enum": [
+        "QUEUED",
+        "RUNNING",
+        "COMPLETED",
+        "FAILED",
+        "CANCELLED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

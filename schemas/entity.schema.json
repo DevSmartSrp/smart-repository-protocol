@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:entity@0.1.0",
+  "title": "SRP Entity",
+  "description": "Defines identifiable entities in the SRP Knowledge Model.",
+  "allOf": [
+    {
+      "$ref": "urn:srp:srp.example.org:schema:knowledge-object@0.1.0"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "srp:Entity"
+        },
+        "entity": {
+          "type": "object",
+          "properties": {
+            "category": {
+              "type": "string"
+            },
+            "external_identifiers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "authority",
+                  "value"
+                ],
+                "properties": {
+                  "authority": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "value": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "entity"
+      ]
+    }
+  ]
+}

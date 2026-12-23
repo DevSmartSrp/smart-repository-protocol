@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:design-conformance-report@0.1.0",
+  "type": "object",
+  "required": ["id", "repository_id", "design_system_id", "design_system_version", "validator_version", "generated_at", "conformance_percent", "checks", "violations_by_category", "violations_by_severity", "trend", "remediation_plan"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:design-conformance-report:[a-z0-9._/-]+$" },
+    "repository_id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:repository:[a-z0-9._/-]+$" },
+    "design_system_id": { "type": "string", "pattern": "^urn:srp:[a-z0-9-]+(\\.[a-z0-9-]+)+:repository:[a-z0-9._/-]+$" },
+    "design_system_version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "latest_design_system_version": { "type": "string" },
+    "validator_version": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "conformance_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "checks": {
+      "type": "object",
+      "required": ["applicable", "passed", "failed"],
+      "properties": {
+        "applicable": { "type": "integer", "minimum": 0 },
+        "passed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "violations_by_category": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } },
+    "violations_by_severity": {
+      "type": "object",
+      "properties": {
+        "blocking": { "type": "integer", "minimum": 0 },
+        "major": { "type": "integer", "minimum": 0 },
+        "minor": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "critical_screens": { "type": "array", "items": { "type": "string" } },
+    "active_exceptions": { "type": "array", "items": { "type": "string" } },
+    "trend": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at", "conformance_percent"],
+        "properties": {
+          "at": { "type": "string", "format": "date-time" },
+          "conformance_percent": { "type": "number", "minimum": 0, "maximum": 100 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "remediation_plan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["item", "severity", "owner", "due"],
+        "properties": {
+          "item": { "type": "string" },
+          "severity": { "enum": ["blocking", "major", "minor"] },
+          "owner": { "type": "string" },
+          "due": { "type": "string", "format": "date" },
+          "system_change_id": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

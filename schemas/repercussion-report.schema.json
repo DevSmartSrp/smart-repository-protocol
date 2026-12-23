@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:repercussion-report@0.1.0",
+  "type": "object",
+  "required": [
+    "report_id",
+    "publication_ref",
+    "window",
+    "method_ref",
+    "measured_at",
+    "state"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string"
+    },
+    "publication_ref": {
+      "type": "string"
+    },
+    "window": {
+      "type": "object",
+      "required": [
+        "starts_at",
+        "ends_at"
+      ],
+      "properties": {
+        "starts_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "ends_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "method_ref": {
+      "type": "string"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "reach": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "views": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "engagement": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "comments": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "conversions": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "pain_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "measured_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "state": {
+      "enum": [
+        "COLLECTING",
+        "REPORTED",
+        "LEARNED",
+        "FLAGGED",
+        "INCIDENT",
+        "CORRECTED",
+        "WITHDRAWN"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

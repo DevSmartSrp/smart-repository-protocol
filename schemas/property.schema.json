@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:property@0.1.0",
+  "title": "SRP Property",
+  "description": "Defines a semantically identified property and its typed value.",
+  "type": "object",
+  "required": [
+    "predicate",
+    "value"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional stable identifier for this property assertion."
+    },
+    "predicate": {
+      "type": "string",
+      "format": "uri",
+      "description": "Semantic identifier defining what the property represents."
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "$ref": "#/$defs/typedValue"
+    },
+    "language": {
+      "type": "string",
+      "description": "BCP 47 language tag for language-dependent values."
+    },
+    "unit": {
+      "$ref": "#/$defs/unit"
+    },
+    "context": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "uniqueItems": true
+    },
+    "confidence": {
+      "type": "object",
+      "required": [
+        "value",
+        "basis",
+        "assessor",
+        "assessed_at"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assessor": {
+          "type": "string",
+          "format": "uri"
+        },
+        "assessed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "validity": {
+      "type": "object",
+      "properties": {
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": false
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "typedValue": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/literalValue"
+        },
+        {
+          "$ref": "#/$defs/referenceValue"
+        },
+        {
+          "$ref": "#/$defs/collectionValue"
+        }
+      ]
+    },
+    "literalValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "data"
+      ],
+      "properties": {
+        "kind": {
+          "const": "literal"
+        },
+        "data": {},
+        "datatype": {
+          "type": "string",
+          "format": "uri",
+          "description": "Semantic datatype identifier."
+        },
+        "language": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "referenceValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "target_type",
+        "target"
+      ],
+      "properties": {
+        "kind": {
+          "const": "reference"
+        },
+        "target_type": {
+          "type": "string",
+          "enum": [
+            "entity",
+            "concept",
+            "knowledge_object",
+            "context",
+            "agent",
+            "organization",
+            "system",
+            "property",
+            "other"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "format": "uri"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "collectionValue": {
+      "type": "object",
+      "required": [
+        "kind",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "collection"
+        },
+        "collection_type": {
+          "type": "string",
+          "enum": [
+            "list",
+            "set",
+            "ordered_set"
+          ],
+          "default": "list"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/typedValue"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "unit": {
+      "type": "object",
+      "required": [
+        "identifier"
+      ],
+      "properties": {
+        "identifier": {
+          "type": "string",
+          "format": "uri"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "system": {
+          "type": "string",
+          "enum": [
+            "SI",
+            "UCUM",
+            "imperial",
+            "custom",
+            "other"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

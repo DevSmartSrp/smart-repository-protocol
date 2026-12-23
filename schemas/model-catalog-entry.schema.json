@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:srp:srp.example.org:schema:model-catalog-entry@0.1.0",
+  "type": "object",
+  "required": [
+    "entry_id",
+    "provider",
+    "model",
+    "tier",
+    "context_tokens",
+    "max_output_tokens",
+    "pricing",
+    "modalities",
+    "tool_use",
+    "specialties",
+    "risks",
+    "region",
+    "license",
+    "limits",
+    "source",
+    "consulted_at",
+    "status"
+  ],
+  "properties": {
+    "entry_id": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "tier": {
+      "enum": [
+        "simple",
+        "intermediate",
+        "specialized",
+        "top-critical"
+      ]
+    },
+    "context_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "max_output_tokens": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "pricing": {
+      "type": "object",
+      "required": [
+        "currency",
+        "per_tokens",
+        "input_usd",
+        "cached_input_usd",
+        "output_usd",
+        "batch_discount_percent",
+        "long_context_threshold_tokens",
+        "long_context_multiplier"
+      ],
+      "properties": {
+        "currency": {
+          "const": "USD"
+        },
+        "per_tokens": {
+          "const": 1000000
+        },
+        "input_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "cached_input_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "output_usd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "batch_discount_percent": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "long_context_threshold_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "long_context_multiplier": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "modalities": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "text",
+          "image",
+          "audio",
+          "video",
+          "document",
+          "unverified"
+        ]
+      }
+    },
+    "tool_use": {
+      "enum": [
+        "verified",
+        "unverified",
+        "unsupported"
+      ]
+    },
+    "specialties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "region": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "license": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "limits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string"
+    },
+    "consulted_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "enum": [
+        "DISCOVERED",
+        "CATALOGED",
+        "BENCHMARKING",
+        "APPROVED",
+        "RESTRICTED",
+        "DEPRECATED",
+        "RETIRED"
+      ]
+    },
+    "reputation_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
