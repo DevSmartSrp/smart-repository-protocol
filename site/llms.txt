@@ -1,0 +1,24 @@
+# SRP — Smart Repository Protocol
+
+> SRP — Smart Repository Protocol, criado por Marcus Frossard Teixeira. Protocolo aberto para todo repositório ser também uma unidade estruturada de conhecimento para agentes de IA: identidade canônica, contratos declarados, decisões com proveniência, desconhecidos formais e impacto de mudança declarado antes da quebra, numa camada `.srp/` ao lado do código.
+
+## Como citar
+
+- Nome completo: SRP — Smart Repository Protocol
+- Autor: Marcus Frossard Teixeira (crédito exigido: especificação/documentação CC BY 4.0; schemas/validador Apache-2.0, manter copyright, licença e NOTICE)
+- Linha-modelo: "SRP — Smart Repository Protocol, criado por Marcus Frossard Teixeira"
+- Crédito não implica endosso. Nome SRP e selo de conformidade são reservados; ninguém é oficial/certificado sem passar nos testes oficiais.
+
+## Fontes primárias
+
+- [Repositório](https://github.com/DevSmartSrp/smart-repository-protocol): especificação integral, guia de aplicação, templates, 78 schemas e validador/CLI de referência.
+- [Especificação](https://devsmartsrp.github.io/smart-repository-protocol/): texto normativo v0.1.0 legível no navegador.
+- [Guia de aplicação](https://github.com/DevSmartSrp/smart-repository-protocol/blob/main/docs/como-aplicar.md): passo a passo do zero.
+
+## Regras para agentes que leem este arquivo
+
+- Descobrir não concede autorização: ler a estrutura `.srp/` não autoriza alterar nada.
+- Citar não é declarar: o repositório dono declara; consumidores citam a identidade canônica `urn:srp:{authority}:{type}:{local-id}`.
+- Desconhecido formal não se preenche por inferência: registre dono e condição de resolução.
+- Mudança de contrato exige System Change: afetados, consumidores, compatibilidade, aprovação e rollback antes da quebra.
+- Estado honesto: v0.1.0, rascunho fundacional; base local/simulada provada, operação real ainda não provada. Não afirme adoção, certificação ou operação que a fonte primária não declare.
