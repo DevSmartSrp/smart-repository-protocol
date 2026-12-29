@@ -54,6 +54,31 @@ fixtures, relatórios de prova nem código de produto aqui.
 - **Contribuir:** leia [`CONTRIBUTING.md`](CONTRIBUTING.md); ambiguidade vira
   pergunta registrada, não regra inventada.
 
+## Veja funcionando: SRP dentro do T3 Code (fork)
+
+O SRP já roda dentro de uma ferramenta real de agentes. No fork
+[DevSmartSrp/t3code](https://github.com/DevSmartSrp/t3code) — fork não
+oficial e opt-in do [T3 Code](https://github.com/pingdotgg/t3code), sem
+interferir no projeto original — a branch
+[`srp-generator`](https://github.com/DevSmartSrp/t3code/tree/srp-generator)
+traz o protocolo nativo, não como ferramenta pendurada:
+
+- o servidor lê o `.srp/` do repositório aberto e injeta contratos,
+  desconhecidos formais e limites no contexto do agente interno;
+- a IA que já roda dentro do T3 gera o `.srp/` de qualquer repositório,
+  com procedência e desconhecidos explícitos, e a escrita só acontece após
+  aprovação humana, arquivo a arquivo;
+- tocar um contrato sem System Change declarada gera aviso de preflight no
+  diff;
+- o estado SRP do projeto fica visível na interface.
+
+A main do fork mantém o caso de estudo: o `.srp/` do próprio T3 Code
+descrito a partir da documentação pública, validado mecanicamente. A prova
+comparativa — T3 puro × T3 com SRP, mesmas tarefas e mesmo modelo, com
+critério pré-registrado e resultado publicado mesmo se o SRP não vencer —
+é o próximo passo; o reconhecimento dos criadores do T3 só será pedido
+depois dela, com a prova na mão.
+
 ## Princípios que sustentam a ideia
 
 - **Identidade canônica única** — `urn:srp:{authority}:{type}:{local-id}`,

@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-29 — SRP rodando no fork do T3 Code
+
+- Fork público [DevSmartSrp/t3code](https://github.com/DevSmartSrp/t3code)
+  (não oficial, opt-in, sem PR no upstream): main com o caso de estudo
+  (`.srp/` do T3 Code a partir da documentação pública, validado) e branch
+  `srp-generator` com o protocolo nativo — servidor injeta contratos,
+  desconhecidos e limites no contexto do agente interno, a IA interna gera
+  o `.srp/` de qualquer repositório com aprovação humana antes da escrita,
+  preflight avisa ao tocar contrato sem System Change e o estado do projeto
+  fica visível na interface.
+- README deste repositório ganha a seção “Veja funcionando” apontando para o
+  fork. Prova comparativa T3 puro × T3 com SRP é o próximo passo, com
+  resultado publicado mesmo se o SRP não vencer.
+
 ## 0.1.0 — rascunho fundacional (protocolo aberto)
 
 ### 2026-12-23 — pacote público preparado
