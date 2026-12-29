@@ -302,7 +302,11 @@ Na prática, para um repositório começando:
    localmente” — sem dizer “oficial” ou “certificado”.
 4. Adote perfis adicionais um a um (conversa entre agentes, deploy,
    design system, empresa), cada um com seus níveis e testes na
-   especificação.
+   especificação. Para a camada de processo — portão de evidência, consulta
+   prévia, mudança por estágios aprovados, revisão em duas passadas e evals
+   de conformidade — veja o [perfil de processo](perfil-de-processo.md)
+   (rascunho aditivo, regras PP-1 a PP-5); os templates já trazem os campos
+   correspondentes.
 
 O nome SRP e o selo de conformidade são reservados: dizer-se oficial
 ou certificado exige passar no processo de conformidade vigente (ver

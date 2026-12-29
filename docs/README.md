@@ -13,12 +13,13 @@ especificação, vale a especificação.
 
 - [Especificação integral](../site/index.html) — o documento completo do
   protocolo v0.1.0, fonte vigente.
-- [Schemas normativos](../schemas/) — os 78 schemas do protocolo, com índice
+- [Schemas normativos](../schemas/) — os 81 schemas do protocolo, com índice
   (`index.json`) e registro de procedência (`registry-manifest.json`,
   `document-registry.json`, `document-bodies-index.json`).
 - [Validador de referência](../validator/) — CLI determinístico e exemplo
   mínimo de uso.
 - [Como aplicar o SRP](como-aplicar.md) — guia passo a passo do zero: manifesto, registros mínimos, validação, erros comuns e conformidade.
+- [Perfil de processo](perfil-de-processo.md) — camada aditiva em rascunho (regras PP-1 a PP-5): portão de evidência, consulta prévia, System Change por estágios aprovados, revisão em duas passadas e evals de conformidade. Não altera as contagens documentadas (109 mecanismos, 152 regras; divergência 152 × 153 intacta).
 - [Templates](../templates/) — pasta `.srp/` mínima pronta para copiar e ajustar.
 
 ## Licença da documentação
