@@ -7,6 +7,14 @@
 repository: "urn:srp:srp.example.org:repository:meu-repositorio"
 agent: "urn:srp:srp.example.org:agent:meu-repositorio/especialista"
 ownership_mode: "repository-scoped"
+# Perfil de processo (docs/perfil-de-processo.md, PP-2): antes de agir —
+# inclusive responder esclarecimento ou explorar — o agente consulta o que o
+# repositório declarou. Consultar não autoriza: descobrir não é autorizar.
+consult_before_acting:
+  - "contratos declarados em .srp/contracts/ e consumidores citados"
+  - "desconhecidos formais e conhecimento vencido ou sem procedência"
+  - "limites deste contrato: o que exige aprovação humana e o que nunca fazer"
+  - "System Changes abertas em .srp/changes/ que afetem o objeto da ação"
 read:
   - "código, .srp/, documentação e histórico do repositório"
 propose:
@@ -26,7 +34,21 @@ stop_and_ask_when:
   - "referência não resolve para registro declarado"
   - "impacto em consumidor desconhecido não pode ser descartado"
   - "conhecimento necessário está vencido ou sem proveniência"
+# Racionalizações conhecidas (PP-2.4): formas de fugir do processo, nomeadas
+# para serem reconhecidas quando aparecem. Detalhe com procedência em
+# .srp/knowledge/racionalizacoes-exemplo.json — ajuste ao seu repositório.
+rationalization_red_flags:
+  - "é só uma pergunta, não precisa consultar o declarado"
+  - "a mudança é pequena demais para declarar"
+  - "já sei como este repositório funciona"
+  - "consulto depois de começar"
+  - "deveria passar; não precisa executar a verificação"
+  - "o relatório de quem executou já prova a conclusão"
 done_criteria:
   - "validador SRP conforme no repositório"
   - "testes declarados no manifesto executados com evidência"
   - "System Change registrada quando contrato público muda"
+  # Portão de evidência (PP-1): alegação de conclusão exige referência a
+  # verificação executada e fresca, com cobertura e não-cobertura declaradas.
+  # Relato de agente não é evidência; diff e saída de comando são.
+  - "alegação de conclusão registrada com evidência executada, cobertura e limites (PP-1)"
