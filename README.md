@@ -39,7 +39,7 @@ crítico não viva só em conversa, memória de quem saiu e documentação venci
 quebra, autorização separada de descoberta e uma única verdade citável por
 humanos e agentes.
 
-Este repositório publica **somente o protocolo**: especificação, 78 schemas
+Este repositório publica **somente o protocolo**: especificação, 81 schemas
 normativos, guia, templates e um validador/CLI de referência. Não há testes,
 fixtures, relatórios de prova nem código de produto aqui.
 
@@ -51,6 +51,10 @@ fixtures, relatórios de prova nem código de produto aqui.
   [`templates/.srp/`](templates/) para o seu repositório.
 - **Validar:** rode o validador em [`validator/`](validator/) — um
   repositório montado só com os templates já passa na validação estrutural.
+- **Processo:** o [perfil de processo](docs/perfil-de-processo.md) (rascunho
+  aditivo, regras PP-1 a PP-5) governa como o trabalho é conduzido e provado:
+  portão de evidência, consulta prévia, mudança por estágios aprovados,
+  revisão em duas passadas e evals de conformidade.
 - **Contribuir:** leia [`CONTRIBUTING.md`](CONTRIBUTING.md); ambiguidade vira
   pergunta registrada, não regra inventada.
 
@@ -157,9 +161,10 @@ estão; reconciliar é decisão de classificação ainda pendente.
 │   └── index.html             # especificação integral v0.1.0 (fonte vigente)
 ├── docs/
 │   ├── README.md              # índice da documentação e da especificação
-│   └── como-aplicar.md        # guia passo a passo para aplicar no seu repositório
+│   ├── como-aplicar.md        # guia passo a passo para aplicar no seu repositório
+│   └── perfil-de-processo.md  # perfil de processo (rascunho aditivo PP-1 a PP-5)
 ├── templates/                 # .srp/ mínimo pronto para copiar e ajustar
-├── schemas/                   # 78 schemas normativos + índice/registro
+├── schemas/                   # 81 schemas normativos + índice/registro
 └── validator/                 # validador/CLI de referência (TypeScript)
     ├── src/                   # cli.ts + validator.ts
     └── examples/payment-api/  # exemplo mínimo normativo de uso

@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-29 — Perfil de processo (rascunho aditivo)
+
+- Novo `docs/perfil-de-processo.md`: camada de processo do SRP em regras
+  locais PP-1 a PP-5 — portão de evidência para alegação de conclusão,
+  consulta prévia declarada no contrato do agente (com racionalizações como
+  conhecimento com procedência), System Change por estágios aprovados
+  (intenção, design, plano, execução, verificação) com registro de plano,
+  revisão em duas passadas com severidade e bloqueio por achado crítico, e
+  evals executáveis de conformidade válidos em qualquer harness.
+- Três schemas novos no grupo `process-profile` (`completion-claim`,
+  `review-record`, `conformance-eval`): total de schemas normativos de 78
+  para 81 em `schemas/index.json` e `schemas/registry-manifest.json`. Os
+  registros de procedência da extração (`document-registry.json`,
+  `document-bodies-index.json`) seguem descrevendo só os 78 schemas
+  extraídos da especificação.
+- Validador de referência confere os campos opcionais do perfil quando
+  presentes numa System Change (`lifecycle`, `plan`, `completion_claims`,
+  `reviews`), sem código de erro novo (documento segue com 21 códigos) e sem
+  quebrar registros existentes. Templates ganham gatilhos de consulta prévia,
+  portão de evidência, ciclo de vida/plano/alegação/revisões de exemplo e
+  conhecimento de racionalizações.
+- Contagens do documento intactas: 109 mecanismos e 152 regras, divergência
+  152 × 153 sem harmonização, aguardando decisão de classificação. Perfil é
+  rascunho aditivo; operação real ainda não provada.
+
 ## 2026-12-29 — SRP rodando no fork do T3 Code
 
 - Fork público [DevSmartSrp/t3code](https://github.com/DevSmartSrp/t3code)
