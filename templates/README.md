@@ -27,7 +27,7 @@ repositório. O passo a passo completo está em
 ```text
 .srp/
 ├── manifest.yaml          # identidade, capacidades, comandos, políticas
-├── agent-contract.yaml    # o que um agente pode ler/propor/alterar
+├── agent-contract.yaml    # o que um agente pode ler/propor/alterar, consulta prévia (PP-2) e portão de evidência (PP-1)
 ├── discovery.json         # descritor de descoberta (opcional)
 ├── identity/              # identidades estáveis dos componentes
 ├── knowledge/             # conhecimento com proveniência e confiança
