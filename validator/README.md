@@ -39,6 +39,12 @@ Códigos de saída: `0` conforme, `1` não conforme, `2` uso incorreto.
   `.srp/discovery.json` quando presente, existência do contrato do
   agente declarado no manifesto e padrões evidentes de segredo.
 - Impacto das System Changes: afetados, consumidores e risco.
+- Campos opcionais do perfil de processo (`docs/perfil-de-processo.md`)
+  quando presentes numa System Change: ciclo de vida por estágios aprovados
+  (`lifecycle`), plano com caminhos exatos e evidência esperada (`plan`),
+  alegações de conclusão com evidência e cobertura (`completion_claims`) e
+  revisões em duas passadas com severidade (`reviews`; achado crítico em
+  aberto bloqueia). Registros sem esses campos continuam válidos.
 
 É uma conferência estrutural determinística do subconjunto
 implementado. Não é a suíte oficial de conformidade, não executa os
