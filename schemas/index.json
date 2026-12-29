@@ -1,5 +1,5 @@
 {
-  "count": 78,
+  "count": 81,
   "schemas": [
     {
       "name": "manifest",
@@ -390,6 +390,21 @@
       "name": "model-outcome-learning-record",
       "group": "model-0.34",
       "id": "urn:srp:srp.example.org:schema:model-outcome-learning-record@0.1.0"
+    },
+    {
+      "name": "completion-claim",
+      "group": "process-profile",
+      "id": "urn:srp:srp.example.org:schema:completion-claim@0.1.0"
+    },
+    {
+      "name": "review-record",
+      "group": "process-profile",
+      "id": "urn:srp:srp.example.org:schema:review-record@0.1.0"
+    },
+    {
+      "name": "conformance-eval",
+      "group": "process-profile",
+      "id": "urn:srp:srp.example.org:schema:conformance-eval@0.1.0"
     }
   ],
   "errors": [

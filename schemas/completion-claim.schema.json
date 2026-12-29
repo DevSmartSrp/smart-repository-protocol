@@ -1,0 +1,116 @@
+{
+  "$id": "urn:srp:srp.example.org:schema:completion-claim@0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Alegação de conclusão do perfil de processo (PP-1): afirmação exata sustentada por evidência de verificação executada e fresca, com cobertura declarada. Relato de agente não é evidência; diff e saída de comando são.",
+  "properties": {
+    "claim_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "claimed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "claimed_by": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "coverage": {
+      "additionalProperties": false,
+      "properties": {
+        "covers": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "does_not_cover": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "covers",
+        "does_not_cover"
+      ],
+      "type": "object"
+    },
+    "evidence": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "executed_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "exit_code": {
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "command-output",
+              "diff",
+              "test-run",
+              "validator-report",
+              "artifact"
+            ]
+          },
+          "ref": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "result": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ref",
+          "kind",
+          "executed_at",
+          "result"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "statement": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "claimed",
+        "verified",
+        "retracted"
+      ]
+    },
+    "subject_ref": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "claim_id",
+    "subject_ref",
+    "statement",
+    "evidence",
+    "coverage",
+    "claimed_by",
+    "claimed_at"
+  ],
+  "title": "SRP Completion Claim",
+  "type": "object"
+}

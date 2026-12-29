@@ -1,0 +1,95 @@
+{
+  "$id": "urn:srp:srp.example.org:schema:review-record@0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Registro de revisão do perfil de processo (PP-4): uma passada spec ou quality sobre um objeto, com achados por severidade. Achado critical em aberto bloqueia formalmente a conformidade e a alegação de conclusão.",
+  "properties": {
+    "findings": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "evidence_refs": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "finding_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "resolution": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "critical",
+              "major",
+              "minor"
+            ]
+          },
+          "state": {
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "summary": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "finding_id",
+          "severity",
+          "summary",
+          "state"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "pass": {
+      "enum": [
+        "spec",
+        "quality"
+      ]
+    },
+    "review_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "reviewed_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "reviewer": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "subject_ref": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "approved",
+        "changes-requested",
+        "blocked"
+      ]
+    }
+  },
+  "required": [
+    "review_id",
+    "subject_ref",
+    "pass",
+    "reviewer",
+    "reviewed_at",
+    "findings",
+    "verdict"
+  ],
+  "title": "SRP Review Record",
+  "type": "object"
+}

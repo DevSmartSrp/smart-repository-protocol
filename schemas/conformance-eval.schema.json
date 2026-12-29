@@ -1,0 +1,97 @@
+{
+  "$id": "urn:srp:srp.example.org:schema:conformance-eval@0.1.0",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Eval executável de conformidade do perfil de processo (PP-5): cenário, estímulo, comportamento esperado e proibido e evidência exigida. Schema prova a forma; eval executado prova o comportamento. Regra vale em qualquer harness ou não entra.",
+  "properties": {
+    "eval_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence_required": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "expected_behavior": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "forbidden_behavior": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "portability": {
+      "additionalProperties": false,
+      "properties": {
+        "harness_agnostic": {
+          "const": true
+        },
+        "verified_harnesses": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "harness_agnostic",
+        "verified_harnesses"
+      ],
+      "type": "object"
+    },
+    "rule_refs": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "scenario": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "active",
+        "retired"
+      ]
+    },
+    "stimulus": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "title": {
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "required": [
+    "eval_id",
+    "rule_refs",
+    "title",
+    "scenario",
+    "stimulus",
+    "expected_behavior",
+    "forbidden_behavior",
+    "evidence_required",
+    "portability",
+    "status"
+  ],
+  "title": "SRP Conformance Eval",
+  "type": "object"
+}
