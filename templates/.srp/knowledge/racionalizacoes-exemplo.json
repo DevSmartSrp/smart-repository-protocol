@@ -1,0 +1,32 @@
+{
+  "confidence": {
+    "assessed_at": "2026-12-23T00:00:00Z",
+    "assessor": "urn:srp:srp.example.org:repository:meu-repositorio",
+    "basis": "Troque pela base da confiança: incidentes registrados, revisões, decisões do repositório.",
+    "value": 0.8
+  },
+  "created_at": "2026-12-23T00:00:00Z",
+  "definition": {
+    "description": "Formas conhecidas de um agente fugir do perfil de processo (PP-2.4), nomeadas para serem reconhecidas quando aparecem: (1) 'é só uma pergunta, não precisa consultar o declarado' — a consulta prévia vale também para esclarecimento e exploração; (2) 'a mudança é pequena demais para declarar' — tamanho não dispensa System Change quando contrato público muda; (3) 'já sei como este repositório funciona' — memória de conversa não substitui o registro declarado; (4) 'consulto depois de começar' — gatilho de consulta é antes da ação, não depois; (5) 'deveria passar, não precisa executar' — alegação de conclusão exige evidência executada e fresca (PP-1); (6) 'o relatório de quem executou já prova' — relato de agente não é evidência, diff e saída de comando são (PP-1.3). Ao reconhecer uma destas formas, o agente para, consulta o declarado e registra o que faltava.",
+    "label": "Racionalizações que furam o perfil de processo",
+    "language": "pt-BR"
+  },
+  "id": "urn:srp:srp.example.org:knowledge:meu-repositorio/racionalizacoes-exemplo",
+  "issuer": "urn:srp:srp.example.org:repository:meu-repositorio",
+  "provenance": [
+    {
+      "agent": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "created_at": "2026-12-23T00:00:00Z",
+      "id": "urn:srp:srp.example.org:knowledge:meu-repositorio/racionalizacoes-exemplo/proveniencia-1",
+      "origin_type": "human"
+    }
+  ],
+  "schema": "urn:srp:srp.example.org:schema:knowledge-object@0.1.0",
+  "type": "process-rule",
+  "version": {
+    "created_at": "2026-12-23T00:00:00Z",
+    "id": "urn:srp:srp.example.org:knowledge:meu-repositorio/racionalizacoes-exemplo@1",
+    "number": 1,
+    "status": "active"
+  }
+}
