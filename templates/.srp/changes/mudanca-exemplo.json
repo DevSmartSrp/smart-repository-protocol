@@ -4,11 +4,110 @@
   ],
   "approval": "human-approved",
   "compatibility": "compatible",
+  "completion_claims": [
+    {
+      "claim_id": "troque-pela-alegacao-1",
+      "claimed_at": "2026-12-23T00:00:00Z",
+      "claimed_by": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "coverage": {
+        "covers": [
+          "Troque pelo que a evidência cobre"
+        ],
+        "does_not_cover": [
+          "Troque pelo que a evidência não cobre (PP-1.5)"
+        ]
+      },
+      "evidence": [
+        {
+          "command": "Troque pelo comando executado",
+          "executed_at": "2026-12-23T00:00:00Z",
+          "exit_code": 0,
+          "kind": "command-output",
+          "ref": "Troque pela referência localizável da evidência executada",
+          "result": "Troque pelo resultado lido da saída, não pelo relato de quem executou (PP-1.3)."
+        }
+      ],
+      "statement": "Troque pela afirmação exata de conclusão (PP-1.1).",
+      "status": "claimed",
+      "subject_ref": "urn:srp:srp.example.org:system-change:meu-repositorio/mudanca-exemplo"
+    }
+  ],
   "consumers": [
     "urn:srp:srp.example.org:repository:outro-repositorio"
   ],
   "description": "Declare a intenção: por que a mudança existe. Sem intenção e sem afetados declarados, é só um commit, não uma System Change.",
   "identity": "urn:srp:srp.example.org:system-change:meu-repositorio/mudanca-exemplo",
+  "lifecycle": [
+    {
+      "approved_at": "2026-12-23T00:00:00Z",
+      "approved_by": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "note": "Troque pela aprovação real: silêncio nunca aprova estágio (PP-3.3).",
+      "stage": "intent",
+      "status": "approved"
+    },
+    {
+      "approved_at": "2026-12-23T00:00:00Z",
+      "approved_by": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "stage": "design",
+      "status": "approved"
+    },
+    {
+      "approved_at": "2026-12-23T00:00:00Z",
+      "approved_by": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "stage": "plan",
+      "status": "approved"
+    },
+    {
+      "stage": "execution",
+      "status": "pending"
+    },
+    {
+      "note": "Ao aprovar, declare evidence_refs com a verificação executada (PP-1, PP-3.2).",
+      "stage": "verification",
+      "status": "pending"
+    }
+  ],
+  "plan": {
+    "steps": [
+      {
+        "affected_contracts": [
+          "urn:srp:srp.example.org:contract:meu-repositorio/api-publica"
+        ],
+        "description": "Troque pelo passo executável, pequeno e ordenado (PP-3.4).",
+        "expected_evidence": "Troque pela evidência esperada ao concluir o passo: comando, saída e código de saída.",
+        "paths": [
+          "src/troque-pelo-caminho-exato.ts"
+        ]
+      }
+    ]
+  },
+  "reviews": [
+    {
+      "findings": [],
+      "pass": "spec",
+      "review_id": "troque-pela-revisao-spec-1",
+      "reviewed_at": "2026-12-23T00:00:00Z",
+      "reviewer": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "subject_ref": "urn:srp:srp.example.org:system-change:meu-repositorio/mudanca-exemplo",
+      "verdict": "changes-requested"
+    },
+    {
+      "findings": [
+        {
+          "finding_id": "troque-pelo-achado-1",
+          "severity": "minor",
+          "state": "open",
+          "summary": "Troque pelo achado da revisão; achado critical em aberto bloqueia (PP-4.4)."
+        }
+      ],
+      "pass": "quality",
+      "review_id": "troque-pela-revisao-quality-1",
+      "reviewed_at": "2026-12-23T00:00:00Z",
+      "reviewer": "urn:srp:srp.example.org:repository:meu-repositorio",
+      "subject_ref": "urn:srp:srp.example.org:system-change:meu-repositorio/mudanca-exemplo",
+      "verdict": "changes-requested"
+    }
+  ],
   "rollback": "Descreva como voltar atrás se a mudança falhar.",
   "title": "Troque pelo título da mudança"
 }
