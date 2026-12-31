@@ -60,28 +60,17 @@ fixtures, relatórios de prova nem código de produto aqui.
 
 ## Veja funcionando: SRP dentro do T3 Code (fork)
 
-O SRP já roda dentro de uma ferramenta real de agentes. No fork
-[DevSmartSrp/t3code](https://github.com/DevSmartSrp/t3code) — fork não
-oficial e opt-in do [T3 Code](https://github.com/pingdotgg/t3code), sem
-interferir no projeto original — a branch
-[`srp-generator`](https://github.com/DevSmartSrp/t3code/tree/srp-generator)
-traz o protocolo nativo, não como ferramenta pendurada:
+O SRP já roda dentro de uma ferramenta real de agentes. No fork [DevSmartSrp/t3code](https://github.com/DevSmartSrp/t3code) — fork não oficial e opt-in do [T3 Code](https://github.com/pingdotgg/t3code), sem interferir no projeto original — a integração é nativa, não uma ferramenta pendurada:
 
-- o servidor lê o `.srp/` do repositório aberto e injeta contratos,
-  desconhecidos formais e limites no contexto do agente interno;
-- a IA que já roda dentro do T3 gera o `.srp/` de qualquer repositório,
-  com procedência e desconhecidos explícitos, e a escrita só acontece após
-  aprovação humana, arquivo a arquivo;
-- tocar um contrato sem System Change declarada gera aviso de preflight no
-  diff;
-- o estado SRP do projeto fica visível na interface.
+- o servidor lê o `.srp/` do repositório aberto e injeta contratos, desconhecidos formais e limites no contexto do agente interno;
+- a IA que já roda dentro do T3 gera o `.srp/` de qualquer repositório, com procedência e desconhecidos explícitos, e a escrita só acontece após aprovação humana, arquivo a arquivo;
+- tocar um contrato sem System Change declarada gera aviso de preflight no diff;
+- o estado SRP do projeto fica visível na interface;
+- o T3 também funciona como host de comando dos agentes Devin (nuvem pela API e desktop em hosts SSH cadastráveis), com o harness do Devin executando e a DeepWiki importada para o `.srp/` — a ligação com uma conta Devin Max e a verificação em host SSH real ainda estão pendentes.
 
-A main do fork mantém o caso de estudo: o `.srp/` do próprio T3 Code
-descrito a partir da documentação pública, validado mecanicamente. A prova
-comparativa — T3 puro × T3 com SRP, mesmas tarefas e mesmo modelo, com
-critério pré-registrado e resultado publicado mesmo se o SRP não vencer —
-é o próximo passo; o reconhecimento dos criadores do T3 só será pedido
-depois dela, com a prova na mão.
+A main do fork é mantida sincronizada com o upstream e traz o caso de estudo, o portão de processo, o experimento comparativo e a fatia Devin.
+
+**Prova comparativa (29/12/2026):** T3 puro × T3 com SRP, mesmas tarefas e mesmo modelo, critério pré-registrado e resultado publicado mesmo se o SRP não vencesse. Na rodada final, o braço puro quebrou 3 contratos sem declarar e o braço com SRP, 0, por cerca de US$ 0,41 no total. Limites declarados: n=1 por célula, modelo barato e a interface/thread geradora não exercitadas ponta a ponta — é uma demonstração, não validação geral. Detalhes e evidência em `docs/SRP-EXPERIMENT.md` no fork. O reconhecimento dos criadores do T3 só será pedido depois de validado, com a prova na mão.
 
 ## Princípios que sustentam a ideia
 
