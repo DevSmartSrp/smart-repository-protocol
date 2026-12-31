@@ -4,10 +4,10 @@
   "generatedAt": "2026-12-14",
   "source": {
     "document": "srp-smart-repository-protocol",
-    "note": "B01-CORPO: corpos extraídos dos blocos embutidos no documento (79 apresentações, 78 únicos, 0 desconhecidos); no pacote público de 2026-12-23 a autoridade de exemplo foi unificada para srp.example.org e os hashes foram regenerados sobre os arquivos publicados; procedência em schemas/document-bodies-index.json; divergências registradas, nunca harmonizadas em silêncio; em 2026-12-29 foram acrescentados 3 schemas do perfil de processo (grupo process-profile, ver docs/perfil-de-processo.md), autorados neste pacote e não extraídos do documento, totalizando 81 schemas; document-registry.json e document-bodies-index.json continuam descrevendo somente os 78 schemas extraídos da especificação"
+    "note": "B01-CORPO: corpos extraídos dos blocos embutidos no documento (79 apresentações, 78 únicos, 0 desconhecidos); no pacote público de 2026-12-23 a autoridade de exemplo foi unificada para srp.example.org e os hashes foram regenerados sobre os arquivos publicados; procedência em schemas/document-bodies-index.json; divergências registradas, nunca harmonizadas em silêncio; em 2026-12-29 foram acrescentados 3 schemas do perfil de processo (grupo process-profile, ver docs/perfil-de-processo.md), autorados neste pacote e não extraídos do documento, totalizando 81 schemas; document-registry.json e document-bodies-index.json continuam descrevendo somente os 78 schemas extraídos da especificação; em 2026-12-31 foi acrescentado 1 schema do perfil de efeitos e impacto (impact-report), total 82"
   },
   "counts": {
-    "schemas": 81,
+    "schemas": 82,
     "errors": 21
   },
   "schemas": [

@@ -1,5 +1,5 @@
 {
-  "count": 81,
+  "count": 82,
   "schemas": [
     {
       "name": "manifest",
@@ -405,6 +405,11 @@
       "name": "conformance-eval",
       "group": "process-profile",
       "id": "urn:srp:srp.example.org:schema:conformance-eval@0.1.0"
+    },
+    {
+      "name": "impact-report",
+      "group": "effects-impact-profile",
+      "id": "urn:srp:srp.example.org:schema:impact-report@0.1.0"
     }
   ],
   "errors": [

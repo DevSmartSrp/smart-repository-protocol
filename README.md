@@ -39,7 +39,7 @@ crítico não viva só em conversa, memória de quem saiu e documentação venci
 quebra, autorização separada de descoberta e uma única verdade citável por
 humanos e agentes.
 
-Este repositório publica **somente o protocolo**: especificação, 81 schemas
+Este repositório publica **somente o protocolo**: especificação, 82 schemas
 normativos, guia, templates e um validador/CLI de referência. Não há testes,
 fixtures, relatórios de prova nem código de produto aqui.
 
@@ -153,7 +153,7 @@ estão; reconciliar é decisão de classificação ainda pendente.
 │   ├── como-aplicar.md        # guia passo a passo para aplicar no seu repositório
 │   └── perfil-de-processo.md  # perfil de processo (rascunho aditivo PP-1 a PP-5)
 ├── templates/                 # .srp/ mínimo pronto para copiar e ajustar
-├── schemas/                   # 81 schemas normativos + índice/registro
+├── schemas/                   # 82 schemas normativos + índice/registro
 └── validator/                 # validador/CLI de referência (TypeScript)
     ├── src/                   # cli.ts + validator.ts
     └── examples/payment-api/  # exemplo mínimo normativo de uso

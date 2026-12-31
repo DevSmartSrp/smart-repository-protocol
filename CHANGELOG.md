@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12-31 — Perfil de efeitos e impacto (rascunho aditivo)
+
+- Novo `docs/perfil-de-efeitos-e-impacto.md`: camada aditiva em regras
+  locais EI-1 a EI-5 — efeitos declarados no contrato (vocabulário fechado
+  `filesystem|network|clock|random|environment|process`, extensão
+  `x-effects` enquanto não há campo oficial; ausência é "não declarado",
+  nunca "nenhum efeito"), declaração de impacto incremental (alcançado,
+  pulado e por quê), evidência reproduzível com comando de replay e
+  veredito provado/limitado/amostrado/desconhecido, substituição declarada
+  em evals com passe vacuoso reprovado, e registro de lacunas conhecidas.
+- Um schema novo no grupo `effects-impact-profile` (`impact-report`):
+  total de schemas normativos de 81 para 82 em `schemas/index.json` e
+  `schemas/registry-manifest.json`. Registros de procedência da extração
+  seguem descrevendo só os 78 schemas extraídos da especificação.
+- Validador de referência confere `x-effects` quando presente num contrato
+  e o campo opcional `impact_reports` numa System Change, sem código de
+  erro novo (documento segue com 21 códigos) e sem quebrar registros
+  existentes. Detecção por padrão é evidência, não prova de ausência.
+- Contagens do documento intactas: 109 mecanismos e 152 regras, divergência
+  152 × 153 sem harmonização. Perfil é rascunho aditivo; operação real
+  ainda não provada.
+
 ## 2026-12-29 — Perfil de processo (rascunho aditivo)
 
 - Novo `docs/perfil-de-processo.md`: camada de processo do SRP em regras

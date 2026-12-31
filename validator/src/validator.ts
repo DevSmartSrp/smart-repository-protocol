@@ -152,6 +152,11 @@ export function validateContract(o:any):SrpError[]{const errs:SrpError[]=[];
  if(Array.isArray(o.consumers)) o.consumers.forEach((x:any,i:number)=>errs.push(...validateIdentity(x,`$.consumers[${i}]`)));
  if(!["compatible","breaking","unknown"].includes(o.compatibility)) errs.push({code:ERROR_CODES.ENUM_VALUE,path:"$.compatibility",message:"compatibility must be compatible|breaking|unknown",severity:"error"});
  if("operations" in o&&(!Array.isArray(o.operations)||o.operations.length===0)) errs.push({code:ERROR_CODES.REQUIRED_FIELD,path:"$.operations",message:"contract operations must be non-empty when declared",severity:"error"});
+ // Perfil de efeitos e impacto (EI-1): x-effects opcional, vocabulário fechado;
+ // ausência = não declarado (nunca "nenhum efeito"); [] = pureza afirmada pelo dono.
+ if("x-effects" in o){const fx=o["x-effects"];
+  if(!Array.isArray(fx)) errs.push({code:ERROR_CODES.TYPE_MISMATCH,path:"$.x-effects",message:"x-effects must be array of declared capabilities (EI-1.2)",severity:"error"});
+  else fx.forEach((x:any,i:number)=>{if(!["filesystem","network","clock","random","environment","process"].includes(x)) errs.push({code:ERROR_CODES.ENUM_VALUE,path:`$.x-effects[${i}]`,message:"effect must be filesystem|network|clock|random|environment|process; unclassified capability is a formal unknown (EI-1.1)",severity:"error"});});}
  if(o.compatibility==="unknown") errs.push({code:ERROR_CODES.UNKNOWN_FIELD_X,path:"$.compatibility",message:"compatibility unknown declared: explicit unknown requires resolution before breaking reliance",severity:"warning"});
  secretScan(o,"$",errs);
  if(typeof o.version!=="string"||!/^[0-9]+\.[0-9]+\.[0-9]+$/.test(o.version)) errs.push({code:ERROR_CODES.TYPE_MISMATCH,path:"$.version",message:"version must be semver x.y.z",severity:"error"});
@@ -247,14 +252,35 @@ function validateReviews(reviews:any,errs:SrpError[]){
  });
 }
 
+// Perfil de efeitos e impacto (docs/perfil-de-efeitos-e-impacto.md, EI-2/EI-3):
+// relatório de impacto opcional na System Change; sem código de erro novo.
+function validateImpactReports(reports:any,errs:SrpError[]){
+ if(!Array.isArray(reports)){errs.push({code:ERROR_CODES.TYPE_MISMATCH,path:"$.impact_reports",message:"impact_reports must be array (EI-2)",severity:"error"});return;}
+ reports.forEach((r:any,i:number)=>{const p=`$.impact_reports[${i}]`;
+  if(!isObj(r)){errs.push({code:ERROR_CODES.TYPE_MISMATCH,path:p,message:"impact report must be object",severity:"error"});return;}
+  req(r,["report_id","changed_paths","reached_contracts","untouched_contracts","uncovered_paths","selection_criterion","replay_command","verdict"],p,errs);
+  closed(r,["report_id","changed_paths","reached_contracts","untouched_contracts","uncovered_paths","selection_criterion","replay_command","verdict"],p,errs);
+  for(const k of ["changed_paths","uncovered_paths"]) if(k in r&&(!Array.isArray(r[k])||!r[k].every(nonEmptyString)))
+   errs.push({code:ERROR_CODES.TYPE_MISMATCH,path:`${p}.${k}`,message:`${k} must be array of non-empty strings (EI-2.1)`,severity:"error"});
+  for(const k of ["reached_contracts","untouched_contracts"]) if(k in r){
+   if(!Array.isArray(r[k])) errs.push({code:ERROR_CODES.TYPE_MISMATCH,path:`${p}.${k}`,message:`${k} must be array of {contract, reason} (EI-2.1)`,severity:"error"});
+   else r[k].forEach((e:any,j:number)=>{const q=`${p}.${k}[${j}]`;
+    if(!isObj(e)||!nonEmptyString(e.contract)||!nonEmptyString(e.reason)) errs.push({code:ERROR_CODES.REQUIRED_FIELD,path:q,message:"impact entry requires contract and reason: skipping declared with reason (EI-2.1)",severity:"error"});});}
+  if("selection_criterion" in r&&!nonEmptyString(r.selection_criterion)) errs.push({code:ERROR_CODES.REQUIRED_FIELD,path:`${p}.selection_criterion`,message:"selective verification must declare its criterion (EI-2.2)",severity:"error"});
+  if("replay_command" in r&&!nonEmptyString(r.replay_command)) errs.push({code:ERROR_CODES.REQUIRED_FIELD,path:`${p}.replay_command`,message:"evidence must carry the exact command to replay it (EI-3.1)",severity:"error"});
+  if("verdict" in r&&!["proved","bounded","sampled","unknown"].includes(r.verdict)) errs.push({code:ERROR_CODES.ENUM_VALUE,path:`${p}.verdict`,message:"verdict must be proved|bounded|sampled|unknown: inconclusive never reads as approved (EI-3.3)",severity:"error"});
+ });
+}
+
 export function validateSystemChange(o:any, knownIds:Set<string>):{errors:SrpError[];impact?:Impact}{const errs:SrpError[]=[];
  if(!isObj(o)) return {errors:[{code:ERROR_CODES.TYPE_MISMATCH,path:"$",message:"system change must be object",severity:"error"}]};
  req(o,["identity","title","affects","compatibility","approval"],"$",errs);
- closed(o,["identity","title","description","affects","consumers","compatibility","approval","rollback","lifecycle","plan","completion_claims","reviews"],"$",errs);
+ closed(o,["identity","title","description","affects","consumers","compatibility","approval","rollback","lifecycle","plan","completion_claims","reviews","impact_reports"],"$",errs);
  if("lifecycle" in o) validateLifecycle(o.lifecycle,errs);
  if("plan" in o) validatePlan(o.plan,errs);
  if("completion_claims" in o) validateCompletionClaims(o.completion_claims,errs);
  if("reviews" in o) validateReviews(o.reviews,errs);
+ if("impact_reports" in o) validateImpactReports(o.impact_reports,errs);
  if("identity" in o) errs.push(...validateIdentity(o.identity,"$.identity"));
  const affected:string[]=[];
  if(Array.isArray(o.affects)) for(const [i,x] of o.affects.entries()){errs.push(...validateIdentity(x,`$.affects[${i}]`)); if(typeof x==="string"){affected.push(x); if(knownIds.size&&!knownIds.has(x.split("@")[0])) errs.push({code:ERROR_CODES.REFERENCE_UNRESOLVED,path:`$.affects[${i}]`,message:`unresolved reference ${x}`,severity:"error"});}}
